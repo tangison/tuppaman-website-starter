@@ -1,0 +1,10 @@
+{
+  "primary": [
+    { "label": "About", "href": "/about" },
+    { "label": "Technology", "href": "/technology" },
+    { "label": "Solutions", "href": "/solutions" },
+    { "label": "Insights", "href": "/insights" },
+    { "label": "Contact", "href": "/contact" }
+  ],
+  "mobile_menu": "Use a two-horizontal-line toggle with an accessible label and expanded state."
+}

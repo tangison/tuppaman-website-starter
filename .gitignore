@@ -1,0 +1,23 @@
+# Dependencies and builds
+node_modules/
+.next/
+out/
+dist/
+coverage/
+
+# Credentials and local settings
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Caches and operating-system files
+.DS_Store
+Thumbs.db
+.cache/
+tmp/
+
+# Generated delivery artefacts
+*.zip
+*.pdf

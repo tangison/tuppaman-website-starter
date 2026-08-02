@@ -1,0 +1,5 @@
+# Build Handoff Prompt
+
+Clone and continue the Tuppaman website from the supplied repository.
+
+Read `SYSTEM.md` first, followed by `PRODUCT.md`, `BRAND.md`, `BUILD_PLAN.md`, `CONTENT_PLAN.md`, `docs/PAGE_BLUEPRINTS.md`, `ASSET_MANIFEST.md` and `PROOF.md`. Open `reference/html/index.html` as the visual and interaction baseline. Build the complete responsive multi-page website in Next.js App Router, TypeScript and Tailwind CSS. Preserve the authentic Tuppaman logo and use the prepared WebP asset library rather than regenerating approved assets. Implement every approved route and applicable state in `docs/PAGE_BLUEPRINTS.md`. Do not collapse the project into a single page, do not add fake metrics, testimonials, partners or legal claims, and do not copy the approximate logo inside generated design-reference images. Use the two-line mobile navigation control, deliberate light/dark section rhythm, responsive object layering, restrained motion and reduced-motion fallbacks. Validate at all required breakpoints, record evidence in `PROOF.md`, commit the finished work and push it back to the repository. Do not deploy or connect a domain without separate authorisation.
