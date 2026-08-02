@@ -1,0 +1,55 @@
+{
+  "routes": [
+    {
+      "route": "/",
+      "violations": []
+    },
+    {
+      "route": "/sitemap",
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": [
+            {
+              "target": [
+                ".group.md\\:grid-cols-\\[1fr_2fr\\][href$=\"about\"] > .leading-\\[1\\.55\\].self-center.text-\\[14px\\] > .text-muted\\/70.mt-1.text-\\[12px\\]"
+              ],
+              "html": "<span class=\"block text-[12px] text-muted/70 mt-1\">/about</span>",
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.08 (foreground color: #8a8377, background color: #f1e8d7, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": [
+                ".group.md\\:grid-cols-\\[1fr_2fr\\][href$=\"solutions\"] > .leading-\\[1\\.55\\].self-center.text-\\[14px\\] > .text-muted\\/70.mt-1.text-\\[12px\\]"
+              ],
+              "html": "<span class=\"block text-[12px] text-muted/70 mt-1\">/solutions</span>",
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.08 (foreground color: #8a8377, background color: #f1e8d7, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": [
+                "li:nth-child(4) > .group.md\\:grid-cols-\\[1fr_2fr\\][href$=\"technology\"] > .leading-\\[1\\.55\\].self-center.text-\\[14px\\] > .text-muted\\/70.mt-1.text-\\[12px\\]"
+              ],
+              "html": "<span class=\"block text-[12px] text-muted/70 mt-1\">/technology</span>",
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.08 (foreground color: #8a8377, background color: #f1e8d7, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": [
+                ".group.md\\:grid-cols-\\[1fr_2fr\\][href$=\"insights\"] > .leading-\\[1\\.55\\].self-center.text-\\[14px\\] > .text-muted\\/70.mt-1.text-\\[12px\\]"
+              ],
+              "html": "<span class=\"block text-[12px] text-muted/70 mt-1\">/insights</span>",
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.08 (foreground color: #8a8377, background color: #f1e8d7, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": [
+                ".group.md\\:grid-cols-\\[1fr_2fr\\][href$=\"contact\"] > .leading-\\[1\\.55\\].self-center.text-\\[14px\\] > .text-muted\\/70.mt-1.text-\\[12px\\]"
+              ],
+              "html": "<span class=\"block text-[12px] text-muted/70 mt-1\">/contact</span>",
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.08 (foreground color: #8a8377, background color: #f1e8d7, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "journeys": [
+    {
+      "name": "mobile-menu-toggle",
+      "status": "passed",
+      "details": "Toggle opens, body locks, Escape closes"
+    },
+    {
+      "name": "contact-form-validation",
+      "status": "passed",
+      "details": "Empty submit shows all 4 errors; invalid email rejected"
+    },
+    {
+      "name": "contact-form-success",
+      "status": "passed",
+      "details": "Valid submission shows success state"
+    },
+    {
+      "name": "reduced-motion",
+      "status": "passed",
+      "details": "Reveal elements visible immediately (25 found)"
+    },
+    {
+      "name": "keyboard-nav-header",
+      "status": "passed",
+      "details": "Tabbed to About link, navigated to http://localhost:3000/about"
+    },
+    {
+      "name": "404-page",
+      "status": "passed",
+      "details": "404 status, h1: \"Page not found.\", 9 recovery links"
+    },
+    {
+      "name": "insights-empty-state",
+      "status": "passed",
+      "details": "Empty state visible, 4 disabled filter chips"
+    }
+  ]
+}
