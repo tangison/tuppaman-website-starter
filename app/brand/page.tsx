@@ -258,7 +258,7 @@ export default function BrandPage() {
                 className="surface-bone p-6 md:p-8 min-h-[180px]"
                 delay={index * 40}
               >
-                <span className="text-bronze-deep text-[11px] font-bold tracking-[0.2em]">{`0${index + 1}`}</span>
+                <span className="text-bronze-deep text-[11px] font-bold tracking-[0.2em] tabular">{`0${index + 1}`}</span>
                 <h3 className="mt-2 font-display font-bold uppercase text-[20px] leading-[1] tracking-[-0.04em] text-ink">
                   {rule.title}
                 </h3>

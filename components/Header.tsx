@@ -56,7 +56,7 @@ export function Header() {
       <header
         ref={headerRef}
         data-header
-        className={`fixed z-[100] left-1/2 -translate-x-1/2 top-[18px] w-[min(calc(100%-40px),1440px)] min-h-[64px] px-5 py-2.5 flex items-center justify-between rounded-full border border-white/20 bg-paper/83 backdrop-blur-[14px] transition-[transform,background,box-shadow] duration-200 ${
+        className={`fixed z-[var(--z-header)] left-1/2 -translate-x-1/2 top-[18px] w-[min(calc(100%-40px),1440px)] min-h-[64px] px-5 py-2.5 flex items-center justify-between rounded-full border border-white/20 bg-paper/83 backdrop-blur-[14px] transition-[transform,background,box-shadow] duration-200 ${
           hidden ? "is-hidden -translate-y-[130%]" : ""
         } ${scrolled ? "shadow-[0_12px_35px_rgba(20,19,15,0.12)]" : ""}`}
         style={hidden ? { transform: "translate(-50%, -130%)" } : { transform: "translate(-50%, 0)" }}

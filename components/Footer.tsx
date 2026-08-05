@@ -39,7 +39,7 @@ export function Footer() {
         </nav>
       </div>
       <div className="max-w-[1440px] mx-auto px-[clamp(24px,6vw,96px)] py-6 border-t border-line-light flex flex-col sm:flex-row gap-3 sm:items-center sm:justify-between text-[12px] text-muted">
-        <p>
+        <p className="tabular">
           © {year} Tuppaman. All rights reserved.
         </p>
         <a

@@ -117,7 +117,7 @@ export default function TechnologyPage() {
                 className="surface-bone p-6 min-h-[320px] border-r border-b border-line-light flex flex-col"
                 delay={index * 80}
               >
-                <span className="text-bronze-deep text-[11px] font-bold tracking-[0.2em]">{`0${index + 1}`}</span>
+                <span className="text-bronze-deep text-[11px] font-bold tracking-[0.2em] tabular">{`0${index + 1}`}</span>
                 <h3 className="mt-3 font-display font-bold uppercase text-[22px] leading-[1] tracking-[-0.04em] text-ink">
                   {item.step}
                 </h3>

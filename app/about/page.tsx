@@ -97,7 +97,7 @@ export default function AboutPage() {
                 key={principle.number}
                 className="p-6 min-h-[240px] border-r border-b border-line-dark flex flex-col"
               >
-                <span className="text-bronze text-[11px] font-bold tracking-[0.2em]">{principle.number}</span>
+                <span className="text-bronze text-[11px] font-bold tracking-[0.2em] tabular">{principle.number}</span>
                 <h3 className="mt-3 font-display font-bold uppercase text-[26px] leading-[1] tracking-[-0.04em] text-bone">
                   {principle.title}
                 </h3>

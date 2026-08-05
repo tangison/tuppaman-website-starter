@@ -13,7 +13,7 @@ export function CapabilityCard({ capability, wide = false, invert = false }: Cap
     <Reveal
       href={`/solutions/${capability.slug}`}
       aria-label={`Read more about ${capability.title}`}
-      className={`group relative min-h-[320px] p-6 overflow-hidden border ${
+      className={`group card-depth relative min-h-[320px] p-6 overflow-hidden border ${
         invert ? "border-line-dark" : "border-line-light"
       } ${wide ? "md:col-span-2" : ""}`}
     >
@@ -22,7 +22,7 @@ export function CapabilityCard({ capability, wide = false, invert = false }: Cap
           invert ? "text-bone" : "text-ink"
         }`}
       >
-        <span className={`block text-[11px] font-bold tracking-[0.2em] ${invert ? "text-bronze" : "text-bronze-deep"} mb-2`}>{capability.index}</span>
+        <span className={`block text-[11px] font-bold tracking-[0.2em] tabular ${invert ? "text-bronze" : "text-bronze-deep"} mb-2`}>{capability.index}</span>
         {capability.title}
       </span>
       <Image

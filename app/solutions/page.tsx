@@ -85,7 +85,7 @@ export default function SolutionsPage() {
                 </div>
                 <div className="flex-1 min-w-0">
                   <div className="flex items-baseline gap-3">
-                    <span className="text-bronze-deep text-[12px] font-bold tracking-[0.2em]">{capability.index}</span>
+                    <span className="text-bronze-deep text-[12px] font-bold tracking-[0.2em] tabular">{capability.index}</span>
                     <h3
                       className="font-display font-bold uppercase tracking-[-0.04em] leading-[1] text-ink"
                       style={{ fontSize: "clamp(24px,2.4vw,32px)" }}
@@ -130,7 +130,7 @@ export default function SolutionsPage() {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 border-t border-l border-line-dark">
             {engagementSteps.map((step) => (
               <Reveal key={step.number} className="p-6 min-h-[240px] border-r border-b border-line-dark flex flex-col">
-                <span className="text-bronze text-[11px] font-bold tracking-[0.2em]">{step.number}</span>
+                <span className="text-bronze text-[11px] font-bold tracking-[0.2em] tabular">{step.number}</span>
                 <h3 className="mt-3 font-display font-bold uppercase text-[24px] leading-[1] tracking-[-0.04em] text-bone">
                   {step.title}
                 </h3>

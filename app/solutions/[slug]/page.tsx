@@ -184,7 +184,7 @@ export default async function CapabilityPage({ params }: { params: Promise<Param
                 aria-label={`Read the ${other.title} capability`}
                 className="surface-charcoal p-6 hover:bg-ink transition-colors flex flex-col gap-4"
               >
-                <span className="text-bronze text-[11px] font-bold tracking-[0.2em]">{other.index}</span>
+                <span className="text-bronze text-[11px] font-bold tracking-[0.2em] tabular">{other.index}</span>
                 <h3 className="font-display font-bold uppercase text-[22px] leading-[1] tracking-[-0.04em] text-bone">
                   {other.title}
                 </h3>

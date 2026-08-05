@@ -17,7 +17,7 @@ export function MobileMenu({ open, onClose }: MobileMenuProps) {
       aria-modal="true"
       aria-label="Mobile navigation"
       aria-hidden={!open}
-      className={`md:hidden fixed z-[90] inset-0 pt-[130px] pb-[60px] px-8 grid grid-cols-1 bg-ink text-bone transition-[opacity,transform,visibility] duration-300 ${
+      className={`md:hidden fixed z-[var(--z-mobile-menu)] inset-0 pt-[130px] pb-[60px] px-8 grid grid-cols-1 bg-ink text-bone transition-[opacity,transform,visibility] duration-300 ${
         open ? "opacity-100 visible translate-y-0" : "opacity-0 invisible -translate-y-3"
       }`}
     >

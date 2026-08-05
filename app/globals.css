@@ -18,6 +18,20 @@
 
   --ease-enter: cubic-bezier(0.16, 1, 0.3, 1);
   --max-content: 1440px;
+
+  /* Systematized z-index scale */
+  --z-base: 1;
+  --z-raised: 2;
+  --z-overlay: 3;
+  --z-sticky: 50;
+  --z-header: 100;
+  --z-mobile-menu: 90;
+  --z-skip-link: 200;
+
+  /* Tinted shadows — ink-hued, not pure black */
+  --shadow-soft: 0 8px 24px rgba(20, 19, 15, 0.08);
+  --shadow-raised: 0 18px 48px rgba(20, 19, 15, 0.14);
+  --shadow-bronze: 0 12px 32px rgba(122, 92, 42, 0.18);
 }
 
 @layer base {
@@ -60,6 +74,12 @@
     letter-spacing: -0.04em;
     text-transform: uppercase;
     line-height: 0.92;
+    text-wrap: balance;
+  }
+
+  /* Tabular figures for numerical content */
+  .tabular {
+    font-variant-numeric: tabular-nums;
   }
 
   ::selection {
@@ -103,6 +123,11 @@
     gap: 18px;
   }
 
+  .text-link:active {
+    transform: translateY(1px);
+    transition-duration: 60ms;
+  }
+
   .button {
     display: inline-flex;
     align-items: center;
@@ -114,12 +139,23 @@
     font-size: 14px;
     font-weight: 700;
     letter-spacing: 0.02em;
-    transition: transform 180ms var(--ease-enter), background 180ms ease, border-color 180ms ease;
+    transition: transform 180ms var(--ease-enter), background 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
     cursor: pointer;
   }
 
   .button:hover {
     transform: translateY(-2px);
+  }
+
+  /* Active/pressed feedback — tactile, not flashy */
+  .button:active,
+  .button[data-pressed="true"] {
+    transform: translateY(0) scale(0.98);
+    transition-duration: 60ms;
+  }
+
+  .button-bronze {
+    box-shadow: var(--shadow-bronze);
   }
 
   .button-bronze {
@@ -183,6 +219,30 @@
 }
 
 @layer utilities {
+  /* Tactile grain overlay — brand brief calls for "tactile grain, low-chroma earth".
+     Fixed, pointer-events-none, very low opacity. Breaks digital flatness without
+     adding visual noise that would compete with content. */
+  .grain-overlay::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: var(--z-overlay);
+    pointer-events: none;
+    opacity: 0.035;
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* Card depth — tinted, layered shadow for premium feel without glass */
+  .card-depth {
+    box-shadow: var(--shadow-soft);
+    transition: box-shadow 280ms var(--ease-enter), transform 280ms var(--ease-enter);
+  }
+
+  .card-depth:hover {
+    box-shadow: var(--shadow-raised);
+  }
+
   .reveal {
     opacity: 0;
     transform: translateY(24px);
@@ -207,7 +267,7 @@
     position: absolute;
     top: -60px;
     left: 16px;
-    z-index: 200;
+    z-index: var(--z-skip-link);
     padding: 10px 18px;
     background: var(--color-ink);
     color: var(--color-bone);
@@ -238,5 +298,14 @@
   .reveal {
     opacity: 1;
     transform: none;
+  }
+
+  /* Grain overlay stays — it is static texture, not motion */
+}
+
+/* Respect users who prefer no grain (some vestibular disorders). Optional. */
+@media (prefers-contrast: more) {
+  .grain-overlay::before {
+    display: none;
   }
 }
