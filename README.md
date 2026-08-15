@@ -1,33 +1,76 @@
-# Tuppaman Website Starter Pack
+# Tuppaman Website Starter
 
-This is a **starter-only** handoff for a responsive, multi-page Tuppaman website. It contains the approved visual direction, original supplied logo reference, derivative PNG logo treatments, generated supporting imagery and the build rules needed by a future agent.
+Verified starter pack, brand assets and build handoff for Tuppaman.
 
-## Start here
+**Preview:** [https://tuppaman.vercel.app](https://tuppaman.vercel.app)  
+**Status:** Starter and handoff pack  
+**Visibility:** Public
 
-Read `SYSTEM.md`, then `PRODUCT.md`, `BRAND.md`, `BUILD_PLAN.md`, `CONTENT_PLAN.md` and `ASSET_MANIFEST.md`.
+## What this is
 
-## Primary conversion
+Starter repository holding the verified Tuppaman brand assets, an HTML reference implementation and the Next.js scaffold that the production build should be taken from.
 
-Tender and partnership inquiry.
+## Stack
 
-## Important identity rule
+- Next.js (App Router)
+- TypeScript
 
-Use the supplied logo unchanged. The current logo package is derived from a screenshot and is **not** a claim of an official editable SVG. Request original vector artwork before production launch.
+## Getting started
 
-## Key folders
+```bash
+git clone https://github.com/tangison/tuppaman-website-starter.git
+cd tuppaman-website-starter
+npm install
+npm run dev
+```
 
-- `assets/logos/` — web-preview logo treatments.
-- `assets/objects/` and `assets/people/` — transparent PNG masters.
-- `assets/webp/` — production-ready WebP delivery assets.
-- `assets/images/` — coloured scene masters used selectively.
-- `reference/` — original logo screenshot and UI direction frames.
-- `reference/html/` — responsive static homepage reference for the Next.js build.
-- `snippets/` — implementation-ready configuration notes.
+The dev server runs on http://localhost:3000.
 
-## Static reference
+## Scripts
 
-Serve the project directory with any local static server and open `reference/html/index.html`. The file is a visual implementation reference, not the final application.
+| Script | Purpose |
+|---|---|
+| `npm run dev` | Start the development server. |
+| `npm run build` | Production build. |
+| `npm run start` | Serve the production build. |
 
-## Remaining handoff step
+## Routes
 
-Provide repository access plus confirmed owner, visibility and deployment authority. Then initialise, review, commit and push this pack without adding unrelated files.
+12 page routes.
+
+```
+/
+/about
+/brand
+/contact
+/insights
+/insights/[slug]
+/privacy
+/sitemap
+/solutions
+/solutions/[slug]
+/technology
+/terms
+```
+
+## Environment
+
+Create `.env.local` for local secrets. Never commit it.
+
+## Deployment
+
+Deployed on Vercel. No custom domain is attached to this project.
+
+## Maintainer
+
+Built and maintained by **Tangison Technologies**, Windhoek, Namibia.
+
+| | |
+|---|---|
+| Main line | [+264 83 411 522](tel:+264813411522) (`083411522`) |
+| Email | contact@tangison.com |
+| Web | https://tangison.com |
+
+## Licence
+
+Proprietary. Copyright Tangison Technologies. All rights reserved.
