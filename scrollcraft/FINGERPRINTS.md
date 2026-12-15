@@ -1,0 +1,5 @@
+# Scroll-Craft Fingerprint Registry
+
+| Build | Grammar | Nav Treatment | Hero Device | Act-Sequence Shape | Close Pattern | Signature Move |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| **tuppaman** (2027) | Multi-page Editorial Capability Platform | Transparent dark hero bar morphing to glass pill-less single row, yielding on down-scroll and returning at top/up-scroll | 4-plane `parallax` (`HeroVideo` study reel + architectural grid datum + localized contrast scrim typography + foreground Namib espresso horizon sill) | 8 alternating acts on distinct anchors (`lead -> split -> ledger -> 280vh sticky peak -> dark kinetic rail -> 4-col aperture gauge -> clip-reveal alliance -> resolve`), zero adjacent repeats | Static high-contrast `resolve & hold` section with subtle wolf silhouette watermark flowing into a framed Namib Dunes glass footer (`--foot-p` wordmark rise) | Dual-axis `1px` architectural crosshair sightline + synced vertical curtain `clip-path` wipes across 8 Namibian industry maquettes (`SectorExplorer`) |

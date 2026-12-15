@@ -1,0 +1,17 @@
+{
+  "name": "Tuppaman",
+  "short_name": "Tuppaman",
+  "description": "AI-first independent Namibian project management and delivery firm across eight industries.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#140700",
+  "theme_color": "#140700",
+  "icons": [
+    {
+      "src": "/assets/aistudio/wolf_icon_d027f6e4.png",
+      "sizes": "509x572",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

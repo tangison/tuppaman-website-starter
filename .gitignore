@@ -1,36 +1,10 @@
-# Dependencies and builds
+# Dependencies / build artefacts
 node_modules/
-.next/
-out/
-dist/
-coverage/
-
-# Credentials and local settings
-.env
-.env.*
-!.env.example
-*.pem
-*.key
-
-# Caches and operating-system files
+.vercel/
 .DS_Store
-Thumbs.db
-.cache/
-tmp/
+*.log
 
-# Generated delivery artefacts
-*.zip
-*.pdf
-
-# Typescript build info
-*.tsbuildinfo
-next-env.d.ts
-
-# Vercel
-.vercel
-
-# Debug logs
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-.pnpm-debug.log*
+# Tangison private values (never commit)
+.tangison-private/
+**/banking.private.md
+**/*.secret.md
