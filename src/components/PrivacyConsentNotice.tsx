@@ -70,13 +70,13 @@ export function PrivacyConsentNotice() {
           <p className="font-display text-ui-sm font-semibold text-[var(--on-dark)]">
             Privacy preferences
           </p>
-          <p className="text-xs leading-relaxed text-[var(--on-dark-muted)]">
-            This site uses essential browser storage only and loads zero advertising trackers. Read our{" "}
+          <p className="text-ui-sm leading-relaxed text-[var(--on-dark-muted)]">
+            Essential storage only. Zero advertising trackers.{" "}
             <Link
               href="/cookies"
               className="underline decoration-white/30 underline-offset-4 text-[var(--on-dark)] hover:text-[var(--accent-on-dark)]"
             >
-              cookie notice
+              Cookie notice
             </Link>
             .
           </p>
@@ -87,7 +87,7 @@ export function PrivacyConsentNotice() {
             type="button"
             data-testid="consent-essential"
             onClick={() => saveChoice("essential")}
-            className="flex-1 rounded-full border border-white/30 bg-transparent px-4 py-2 text-xs font-semibold text-[var(--on-dark)] transition-[background-color,color] duration-150 hover:bg-white/15 whitespace-nowrap cursor-pointer min-h-[38px]"
+            className="flex-1 rounded-full border border-white/30 bg-transparent px-4 py-2 text-ui-sm font-semibold text-[var(--on-dark)] transition-[background-color,color] duration-150 hover:bg-white/15 whitespace-nowrap cursor-pointer min-h-[38px]"
           >
             Essential only
           </button>
@@ -95,7 +95,7 @@ export function PrivacyConsentNotice() {
             type="button"
             data-testid="consent-accept"
             onClick={() => saveChoice("all")}
-            className="flex-1 rounded-full border border-white/30 bg-[var(--bg)] px-4 py-2 text-xs font-semibold text-[var(--ink)] transition-[background-color,color] duration-150 hover:bg-[var(--accent)] hover:text-[var(--surface-elevated)] whitespace-nowrap cursor-pointer min-h-[38px]"
+            className="flex-1 rounded-full border border-white/30 bg-[var(--bg)] px-4 py-2 text-ui-sm font-semibold text-[var(--ink)] transition-[background-color,color] duration-150 hover:bg-[var(--accent)] hover:text-[var(--surface-elevated)] whitespace-nowrap cursor-pointer min-h-[38px]"
           >
             Accept all
           </button>

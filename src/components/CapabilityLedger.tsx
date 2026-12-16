@@ -59,7 +59,7 @@ export function CapabilityLedger() {
         <p className="text-body text-[var(--ink-muted)] max-w-[34ch] min-h-[3.2rem]">
           {activeService
             ? activeService.outcome
-            : "End-to-end project management from concept to handover."}
+            : "AI-first controls from feasibility to handover."}
         </p>
         <div className="pt-1">
           <Link

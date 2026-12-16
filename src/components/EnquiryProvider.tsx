@@ -333,7 +333,7 @@ export function EnquiryForm({
             className="w-full rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--surface-elevated)] px-3.5 py-2.5 text-body text-[var(--ink)] placeholder:text-[var(--ink-muted)]/70 transition-[border-color] duration-200 focus:border-[var(--ink)]"
           />
           {fieldErrors.name && (
-            <span id="enquiry-name-error" className="block text-xs text-[var(--accent)]">
+            <span id="enquiry-name-error" className="block text-ui-sm text-[var(--accent)]">
               {fieldErrors.name}
             </span>
           )}
@@ -362,7 +362,7 @@ export function EnquiryForm({
             className="w-full rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--surface-elevated)] px-3.5 py-2.5 text-body text-[var(--ink)] placeholder:text-[var(--ink-muted)]/70 tabular transition-[border-color] duration-200 focus:border-[var(--ink)]"
           />
           {fieldErrors.phone && (
-            <span id="enquiry-phone-error" className="block text-xs text-[var(--accent)]">
+            <span id="enquiry-phone-error" className="block text-ui-sm text-[var(--accent)]">
               {fieldErrors.phone}
             </span>
           )}
@@ -390,7 +390,7 @@ export function EnquiryForm({
             className="w-full rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--surface-elevated)] px-3.5 py-2.5 text-body text-[var(--ink)] placeholder:text-[var(--ink-muted)]/70 transition-[border-color] duration-200 focus:border-[var(--ink)]"
           />
           {fieldErrors.email && (
-            <span id="enquiry-email-error" className="block text-xs text-[var(--accent)]">
+            <span id="enquiry-email-error" className="block text-ui-sm text-[var(--accent)]">
               {fieldErrors.email}
             </span>
           )}
@@ -569,7 +569,7 @@ export function EnquiryForm({
           className="w-full rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--surface-elevated)] px-3.5 py-2.5 text-body text-[var(--ink)] placeholder:text-[var(--ink-muted)]/70 transition-[border-color] duration-200 focus:border-[var(--ink)]"
         />
         {fieldErrors.message && (
-          <span id="enquiry-message-error" className="block text-xs text-[var(--accent)]">
+          <span id="enquiry-message-error" className="block text-ui-sm text-[var(--accent)]">
             {fieldErrors.message}
           </span>
         )}

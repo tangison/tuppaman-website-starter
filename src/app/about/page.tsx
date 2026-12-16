@@ -133,14 +133,9 @@ export default function AboutPage() {
             </div>
 
             <div className="lg:col-span-7 space-y-6">
-              <div className="space-y-4 max-w-[56ch]">
-                <p className="text-body text-[var(--ink)]">
-                  Tuppaman is an AI-first independent, multidisciplinary project management and delivery firm operating nationwide across Namibia. We represent investors, developers, businesses, and institutions throughout the full lifecycle, combining predictive planning intelligence with disciplined field governance.
-                </p>
-                <p className="text-body text-[var(--ink-muted)]">
-                  {COMPANY_IDENTITY.aiStatement} Tuppaman does not replace engineers, architects, quantity surveyors, or contractors; we govern them as your single accountable client representative.
-                </p>
-              </div>
+              <p className="text-body text-[var(--ink)] max-w-[54ch]">
+                Tuppaman is an AI-first independent project management and delivery firm serving investors, developers, and institutions across Namibia. We govern engineers, architects, quantity surveyors, and contractors as one accountable client representative.
+              </p>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-5 border-t border-[var(--border)]">
                 <div className="space-y-1.5">
@@ -276,11 +271,11 @@ export default function AboutPage() {
             Organised to deliver.
           </h2>
 
-          <div className="columns-1 sm:columns-2 gap-8 space-y-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
             {BUSINESS_DIVISIONS.map((div) => (
               <div
                 key={div.code}
-                className="break-inside-avoid rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--surface-elevated)] p-6 space-y-4"
+                className="rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--surface-elevated)] p-6 space-y-4"
               >
                 <div className="space-y-1">
                   <span className="text-ui-sm font-semibold tabular text-[var(--accent)]">

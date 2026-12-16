@@ -59,7 +59,7 @@ export function SiteFooter() {
               From concept to completion. Managed with precision.
             </h2>
             <p className="text-body text-[var(--on-dark)]/80 max-w-[40ch]">
-              AI-first independent Namibian project management and delivery. Where instinct meets precision.
+              AI-first Namibian project delivery. Where instinct meets precision.
             </p>
           </div>
 
@@ -176,7 +176,7 @@ export function SiteFooter() {
               <span>{COMPANY_IDENTITY.sisterCompany} ({COMPANY_IDENTITY.parentReg})</span>
               <span>{COMPANY_IDENTITY.market}</span>
             </div>
-            <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5 text-xs text-[var(--on-dark)]/70">
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5 text-ui-sm text-[var(--on-dark)]/75">
               <Link href="/privacy" className="py-0.5 hover:text-[var(--on-dark)] underline decoration-white/20 underline-offset-4">
                 Privacy
               </Link>

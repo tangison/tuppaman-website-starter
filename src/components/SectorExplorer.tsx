@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import React, { useEffect, useRef, useState } from "react";
-import { ArrowUpRight, Plus } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { SECTORS } from "@/data/tuppaman";
 import { subscribeScroll } from "@/lib/scrollBus";
 import { SectorImage } from "@/components/SectorImage";
@@ -15,7 +15,6 @@ export function SectorExplorer() {
   const [scrollProgress, setScrollProgress] = useState(0);
   const [isDesktopSticky, setIsDesktopSticky] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(false);
-  const [showBoundary, setShowBoundary] = useState(false);
   const { openEnquiry } = useEnquiry();
 
   const activeSector = SECTORS[activeIndex];
@@ -61,7 +60,6 @@ export function SectorExplorer() {
 
   function selectSector(idx: number) {
     setActiveIndex(idx);
-    setShowBoundary(false);
 
     if (isDesktopSticky && runwayRef.current) {
       const rect = runwayRef.current.getBoundingClientRect();
@@ -121,8 +119,8 @@ export function SectorExplorer() {
       <div className="lg:sticky lg:top-16 lg:min-h-[calc(100dvh-4rem)] flex items-center section-pad lg:py-10">
         <div className="wrap space-y-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-            <h2 className="text-heading font-semibold text-[var(--ink)] max-w-[24ch]">
-              Eight industries. One disciplined process.
+            <h2 className="text-heading font-semibold text-[var(--ink)] max-w-[20ch]">
+              Eight industries.
             </h2>
             <Link
               href="/project-management"
@@ -282,54 +280,28 @@ export function SectorExplorer() {
 
               <div
                 key={activeSector.id}
-                className="grid grid-cols-1 md:grid-cols-12 gap-6 items-start animate-stage"
+                className="flex flex-col md:flex-row md:items-end justify-between gap-6 animate-stage"
               >
-                <div className="md:col-span-7 space-y-2">
+                <div className="space-y-1.5 max-w-[54ch]">
                   <h3 className="font-display text-body font-semibold text-[var(--ink)]">
                     {activeSector.name}
                   </h3>
                   <p className="text-body text-[var(--ink-muted)]">
                     {activeSector.manage}
                   </p>
-                  <details
-                    open={showBoundary}
-                    onToggle={(e) => setShowBoundary((e.currentTarget as HTMLDetailsElement).open)}
-                    className="pt-2"
-                  >
-                    <summary className="inline-flex items-center gap-2 text-ui-sm font-semibold text-[var(--ink)] hover:text-[var(--accent)] transition-[color] duration-200 cursor-pointer list-none">
-                      <span>Scope to confirm</span>
-                      <Plus
-                        className={`w-4 h-4 transition-[transform] duration-200 ${
-                          showBoundary ? "rotate-45" : ""
-                        }`}
-                        aria-hidden="true"
-                      />
-                    </summary>
-                    <p className="pt-2 text-ui-sm text-[var(--ink-muted)]">
-                      {activeSector.scopeToConfirm}
-                    </p>
-                  </details>
+                  <p className="text-ui-sm text-[var(--ink)] font-medium pt-0.5">
+                    {activeSector.deliverable}
+                  </p>
                 </div>
 
-                <div className="md:col-span-5 space-y-4">
-                  <div className="space-y-1">
-                    <p className="text-ui-sm font-semibold text-[var(--accent)]">
-                      Deliverable
-                    </p>
-                    <p className="text-ui-sm text-[var(--ink-muted)]">
-                      {activeSector.deliverable}
-                    </p>
-                  </div>
-
-                  <button
-                    type="button"
-                    onClick={() => openEnquiry(activeSector.name)}
-                    className="inline-flex items-center gap-2 rounded-full bg-[var(--ink)] px-5 py-2.5 text-ui-sm font-semibold text-[var(--on-dark)] transition-[background-color,transform] duration-200 ease-[var(--ease-out-expo)] hover:bg-[var(--accent)] whitespace-nowrap shrink-0 cursor-pointer"
-                  >
-                    <span>Discuss industry</span>
-                    <ArrowUpRight className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
-                  </button>
-                </div>
+                <button
+                  type="button"
+                  onClick={() => openEnquiry(activeSector.name)}
+                  className="inline-flex items-center gap-2 rounded-full bg-[var(--ink)] px-5 py-2.5 text-ui-sm font-semibold text-[var(--on-dark)] transition-[background-color,transform] duration-200 ease-[var(--ease-out-expo)] hover:bg-[var(--accent)] whitespace-nowrap shrink-0 cursor-pointer self-start md:self-auto"
+                >
+                  <span>Discuss industry</span>
+                  <ArrowUpRight className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
+                </button>
               </div>
             </div>
           </div>

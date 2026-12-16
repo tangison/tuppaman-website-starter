@@ -26,7 +26,7 @@ export default function ServicesPage() {
     <>
       <SubpageHero
         title="One discipline. Seven capabilities."
-        description="AI-first project management and independent representation from feasibility and procurement through commissioning."
+        description="AI-first project representation from feasibility and procurement through operational handover."
         maxTitleWidthClass="max-w-[16ch]"
         backgroundImage="/images/tangison_construction_1797161801653.jpg"
         backgroundAlt="Commercial structural construction development overseen by independent project management"
@@ -54,16 +54,11 @@ export default function ServicesPage() {
       <section id="packages" className="scroll-mt-24 section-pad bg-[var(--surface)]/60 border-t border-[var(--border)]">
         <div className="wrap space-y-12">
           <ScrollCraftBand className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
-            <div className="lg:col-span-7 space-y-2">
-              <h2 className="text-heading font-semibold text-[var(--ink)]">
-                Structured starting packages.
-              </h2>
-              <p className="text-body text-[var(--ink-muted)] max-w-[52ch]">
-                Start with a fixed-scope planning or oversight appointment before committing to a full lifecycle contract.
-              </p>
-            </div>
-            <p className="lg:col-span-5 text-ui-sm text-[var(--ink-muted)]">
-              Starting price guides reflect scope testing benchmarks and are formally quoted around project complexity, travel, and duration prior to appointment.
+            <h2 className="lg:col-span-6 text-heading font-semibold text-[var(--ink)]">
+              Starting packages.
+            </h2>
+            <p className="lg:col-span-6 text-ui-sm text-[var(--ink-muted)] max-w-[48ch]">
+              Fixed-scope entry benchmarks prior to full lifecycle commitment, quoted around scope and location.
             </p>
           </ScrollCraftBand>
 
@@ -133,12 +128,12 @@ export default function ServicesPage() {
             className="scroll-mt-24 pb-12 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center"
           >
             <div className="lg:col-span-6">
-              <ScrollCraftBand className="space-y-5">
+              <ScrollCraftBand className="space-y-4">
                 <h2 className="text-heading font-semibold text-[var(--on-dark)]">
-                  Practical execution on site.
+                  Execution on site.
                 </h2>
-                <p className="text-body text-[var(--on-dark-muted)] max-w-[46ch]">
-                  From inland depots and commercial buildings to port corridors across Namibia, we synchronize construction, equipment, and utilities.
+                <p className="text-body text-[var(--on-dark-muted)] max-w-[44ch]">
+                  Construction, equipment, and utilities coordinated nationwide across depots, plants, and ports.
                 </p>
                 <div>
                   <Link
@@ -170,19 +165,19 @@ export default function ServicesPage() {
                   Beyond practical completion.
                 </h2>
                 <p className="text-body text-[var(--on-dark-muted)]">
-                  A finished building is unusable if cold-chain equipment, shelving, fibre connectivity, occupancy certificates, or operational workflows are incomplete. Our mandate runs until your operation is activated.
+                  Delivery runs until cold-chain plant, racking, fibre, occupancy permits, and daily workflows operate.
                 </p>
 
                 <details className="group border-t border-[var(--border-dark)] pt-4">
                   <summary className="flex items-center justify-between gap-4 text-ui-sm font-semibold text-[var(--on-dark)] cursor-pointer list-none">
-                    <span>Scope boundaries confirmed up front</span>
+                    <span>Statutory scope boundaries</span>
                     <Plus
                       className="w-4 h-4 shrink-0 transition-[transform] duration-200 group-open:rotate-45"
                       aria-hidden="true"
                     />
                   </summary>
-                  <p className="pt-3 text-body text-[var(--on-dark-muted)]">
-                    Regulated engineering design, quantity surveying valuations, architectural certification, and licensed construction works stay with qualified specialist partners coordinated by Tuppaman.
+                  <p className="pt-3 text-ui-sm text-[var(--on-dark-muted)]">
+                    Reserved engineering, quantity surveying, architectural sign-offs, and licensed works remain with qualified specialists coordinated by Tuppaman.
                   </p>
                 </details>
               </div>
@@ -203,10 +198,10 @@ export default function ServicesPage() {
             >
               <div className="space-y-4">
                 <h2 className="text-heading font-semibold text-[var(--on-dark)]">
-                  AI visibility &amp; ICT integration.
+                  AI controls &amp; ICT.
                 </h2>
                 <p className="text-body text-[var(--on-dark-muted)]">
-                  Every mandate combines AI-assisted critical-path forecasting, structured budget tracking, decision logs, and coordinated enterprise ICT deployment so systems are live on day one.
+                  Predictive critical-path forecasting, budget variance tracking, decision logs, and live enterprise ICT on day one.
                 </p>
               </div>
 

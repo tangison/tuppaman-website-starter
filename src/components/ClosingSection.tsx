@@ -22,12 +22,12 @@ export function ClosingSection() {
       </div>
 
       <div className="wrap relative z-10 flex flex-col md:flex-row md:items-end justify-between gap-8">
-        <div className="space-y-3">
+        <div className="space-y-2.5">
           <h2 className="text-heading font-semibold text-[var(--ink)] max-w-[18ch]">
-            We manage the project. You manage your business.
+            We manage the project. You run your business.
           </h2>
-          <p className="text-body text-[var(--ink-muted)] max-w-[44ch]">
-            Start with a 30-minute discovery call or project brief anywhere in Namibia.
+          <p className="text-body text-[var(--ink-muted)] max-w-[40ch]">
+            Book a 30-minute discovery brief anywhere in Namibia.
           </p>
         </div>
 

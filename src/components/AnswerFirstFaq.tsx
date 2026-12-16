@@ -10,17 +10,14 @@ export function AnswerFirstFaq() {
     >
       <div className="wrap grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
         <div className="lg:col-span-5 space-y-3">
-          <p className="text-ui-sm font-semibold text-[var(--accent)]">
-            Direct answers
-          </p>
           <h2
             id="faq-heading"
             className="text-heading font-semibold text-[var(--ink)] max-w-[18ch]"
           >
-            Scope, governance, and starting fees explained.
+            Scope &amp; fees explained.
           </h2>
-          <p className="text-body text-[var(--ink-muted)] max-w-[40ch]">
-            Concise facts on independent client representation, package benchmarks, and how Tuppaman works alongside regulated specialists.
+          <p className="text-body text-[var(--ink-muted)] max-w-[38ch]">
+            Starting packages, statutory scope boundaries, and AI delivery controls.
           </p>
         </div>
 

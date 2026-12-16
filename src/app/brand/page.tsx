@@ -32,7 +32,7 @@ export default function BrandKitPage() {
     <>
       <SubpageHero
         title="tpm.tangison.com Brand & Email Kit."
-        description="Unified email stationery, visual tokens, and partner lockups for AI-first project delivery across Namibia."
+        description="Official email specimens, color tokens, and partner lockups."
         maxTitleWidthClass="max-w-[18ch]"
         backgroundImage="/images/tangison_agribusiness.jpg"
         backgroundAlt="Tuppaman agribusiness greenhouse and cold-chain facility project study"
@@ -58,16 +58,11 @@ export default function BrandKitPage() {
         <div className="wrap space-y-20">
           <ScrollCraftBand className="space-y-8">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
-              <div className="lg:col-span-7 space-y-2">
-                <p className="text-ui-sm font-semibold text-[var(--accent)]">
-                  Live HTML Email Specimens
-                </p>
-                <h2 className="text-heading font-semibold text-[var(--ink)]">
-                  Dispatched from {SITE_CONTACT.email}.
-                </h2>
-              </div>
-              <p className="lg:col-span-5 text-ui-sm text-[var(--ink-muted)]">
-                Every enquiry and readiness brief renders using strict Namib Red Sand and espresso tokens matching the web platform.
+              <h2 className="lg:col-span-6 text-heading font-semibold text-[var(--ink)]">
+                Dispatched from {SITE_CONTACT.email}.
+              </h2>
+              <p className="lg:col-span-6 text-ui-sm text-[var(--ink-muted)]">
+                Live Namib Red Sand HTML specimens aligned with the web system.
               </p>
             </div>
 
@@ -79,14 +74,9 @@ export default function BrandKitPage() {
           </ScrollCraftBand>
 
           <ScrollCraftBand variant="rule" className="space-y-8">
-            <div className="space-y-2">
-              <p className="text-ui-sm font-semibold text-[var(--accent)]">
-                Color Architecture
-              </p>
-              <h2 className="text-heading font-semibold text-[var(--ink)]">
-                Zero teal. Disciplined desert palette.
-              </h2>
-            </div>
+            <h2 className="text-heading font-semibold text-[var(--ink)]">
+              Color tokens.
+            </h2>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5">
               {PALETTE_SWATCHES.map((swatch) => (
@@ -114,14 +104,11 @@ export default function BrandKitPage() {
 
           <ScrollCraftBand className="grid grid-cols-1 lg:grid-cols-12 gap-10 border-t border-[var(--border)] pt-12 items-start">
             <div className="lg:col-span-5 space-y-3">
-              <p className="text-ui-sm font-semibold text-[var(--accent)]">
-                Identity &amp; Partner Lockups
-              </p>
               <h2 className="text-heading font-semibold text-[var(--ink)]">
-                Monochrome clarity on light and dark ground.
+                Partner lockups &amp; typography.
               </h2>
-              <p className="text-body text-[var(--ink-muted)] max-w-[42ch]">
-                Two grotesk sans families: Plus Jakarta Sans for headings and Manrope for technical copy and tabular figures.
+              <p className="text-body text-[var(--ink-muted)] max-w-[40ch]">
+                Plus Jakarta Sans headings paired with Manrope body and tabular figures.
               </p>
             </div>
 

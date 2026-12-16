@@ -11,7 +11,7 @@ interface DeliverySequenceProps {
 
 export function DeliverySequence({
   heading = "Seven stages. Concept to operation.",
-  subcopy = "Every stage delivers an approved scope gate before the next opens.",
+  subcopy = "Approved scope gates and weekly executive decision packs.",
 }: DeliverySequenceProps) {
   const sectionRef = useRef<HTMLElement | null>(null);
   const [activeCount, setActiveCount] = useState(1);

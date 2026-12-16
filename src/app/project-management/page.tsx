@@ -22,7 +22,7 @@ export default function ProjectManagementPage() {
     <>
       <SubpageHero
         title="Eight industries. Across Namibia."
-        description="Multidisciplinary project delivery from agriculture and manufacturing to logistics, ICT, energy, and hospitality."
+        description="Agriculture, manufacturing, ICT, construction, logistics, energy, tourism, and enterprise expansion."
         maxTitleWidthClass="max-w-[16ch]"
         backgroundImage="/images/tangison_logistics_1797161803087.jpg"
         backgroundAlt="Regional freight terminal and distribution hub managed across Namibia"
@@ -47,16 +47,11 @@ export default function ProjectManagementPage() {
 
           <div className="space-y-8 pt-6 border-t border-[var(--border)]">
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-              <div className="space-y-1.5">
-                <p className="text-ui-sm font-semibold text-[var(--accent)]">
-                  Masonry Archive
-                </p>
-                <h2 className="text-heading font-semibold text-[var(--ink)]">
-                  All eight delivery sectors.
-                </h2>
-              </div>
-              <p className="text-ui-sm text-[var(--ink-muted)] max-w-[44ch]">
-                Each sector aligns regulated statutory specialists with unified client-side governance.
+              <h2 className="text-heading font-semibold text-[var(--ink)]">
+                All eight sectors.
+              </h2>
+              <p className="text-ui-sm text-[var(--ink-muted)] max-w-[40ch]">
+                Regulated statutory specialists aligned under client-side governance.
               </p>
             </div>
 
@@ -84,10 +79,10 @@ export default function ProjectManagementPage() {
         <ScrollCraftBand variant="rule" className="relative z-10 wrap">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             <h2 className="lg:col-span-5 text-heading font-semibold text-[var(--on-dark)] max-w-[18ch]">
-              Independent representation, specialist partners.
+              Independent governance, specialist partners.
             </h2>
-            <p className="lg:col-span-7 text-body text-[var(--on-dark-muted)] max-w-[58ch]">
-              Tuppaman does not replace reserved statutory practices in engineering, architecture, or quantity surveying. Instead, we coordinate qualified technical partners and contractors around your business outcome under transparent scope agreements.
+            <p className="lg:col-span-7 text-body text-[var(--on-dark-muted)] max-w-[54ch]">
+              Reserved engineering, architecture, and quantity surveying stay with registered specialists coordinated by Tuppaman under transparent scope agreements.
             </p>
           </div>
         </ScrollCraftBand>

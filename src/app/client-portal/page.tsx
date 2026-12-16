@@ -51,10 +51,10 @@ export default function ClientPortalPage() {
           <ScrollCraftBand className="space-y-8">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
               <h2 className="lg:col-span-6 text-heading font-semibold text-[var(--ink)] max-w-[18ch]">
-                Clear visibility at every milestone.
+                Live visibility at every stage.
               </h2>
-              <p className="lg:col-span-6 text-body text-[var(--ink-muted)] max-w-[44ch]">
-                Online self-service access is opening soon. Active clients receive structured weekly reporting directly from contact@tpm.tangison.com today.
+              <p className="lg:col-span-6 text-body text-[var(--ink-muted)] max-w-[42ch]">
+                Self-service access opens soon. Active clients receive weekly executive packs directly via contact@tpm.tangison.com.
               </p>
             </div>
 

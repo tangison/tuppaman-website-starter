@@ -28,27 +28,27 @@ export const TUPPAMAN_FAQS: FaqEntry[] = [
   {
     question: "What does Tuppaman do and who leads it?",
     answer:
-      "Tuppaman is an AI-first independent project management and delivery firm led by Founder and CEO Tangi Iigonda across Namibia. Operating as a sister company of Tangison Technologies CC (Reg. CC/2026/10147) in Windhoek alongside delivery partner Mendozer Investments, Tuppaman represents investors, developers, businesses, and institutions from concept feasibility through operational handover.",
+      "Tuppaman is an AI-first independent project management firm led by Founder & CEO Tangi Iigonda in Namibia, operating as a sister company of Tangison Technologies CC (Reg. CC/2026/10147) alongside field partner Mendozer Investments.",
   },
   {
     question: "What do Tuppaman's starting packages cost?",
     answer:
-      "Tuppaman offers three fixed-scope entry packages: Project Readiness Assessment starting from N$5,000 (5 to 7 days), Project Execution Plan starting from N$15,000 (2 to 3 weeks), and Independent Oversight starting from N$12,500 per month. Final fees are formally quoted around project complexity, duration, and travel prior to appointment.",
+      "Starting guides cover Project Readiness Assessment from N$5,000 (5 to 7 days), Project Execution Plan from N$15,000 (2 to 3 weeks), and Independent Oversight from N$12,500 per month prior to formal quoting.",
   },
   {
     question: "Does Tuppaman replace licensed engineers, architects, or quantity surveyors?",
     answer:
-      "No. Tuppaman does not replace reserved statutory roles in engineering, architecture, quantity surveying, or licensed contracting. Instead, Tuppaman acts as the independent client representative coordinating tenders, consultants, contractors, budgets, schedules, and ICT readiness under transparent open-book governance.",
+      "No. Reserved statutory practices in engineering, architecture, quantity surveying, and licensed contracting stay with registered specialists coordinated by Tuppaman.",
   },
   {
     question: "How does Tuppaman apply AI in physical project delivery?",
     answer:
-      "Tuppaman pairs predictive critical-path schedule modeling, continuous tender and variation variance tracking, and automated weekly executive decision packs with disciplined on-site leadership across all eight core Namibian industries.",
+      "Predictive critical-path forecasting, continuous budget variance tracking, and structured weekly decision packs keep cost, schedule, and site risks transparent.",
   },
   {
     question: "How can clients or partners contact Tuppaman directly?",
     answer:
-      "Reach Tuppaman directly at contact@tpm.tangison.com, call +264 83 676 4338 (083 676 4338), or submit a project readiness brief at https://tuppaman.tangison.com/contact. Active engagements receive weekly decision packs while the online Client Portal is being prepared.",
+      "Email contact@tpm.tangison.com, call +264 83 676 4338 (083 676 4338), or submit a project readiness brief at https://tuppaman.tangison.com/contact.",
   },
 ];
 

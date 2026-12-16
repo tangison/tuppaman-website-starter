@@ -61,7 +61,7 @@ export const COMPANY_IDENTITY = {
   positioning: "AI-First Independent Project Management & Delivery",
   promise: "One team. One point of accountability. Complete project visibility.",
   aiStatement:
-    "AI-assisted programme forecasting, automated cost and schedule telemetry, and live risk intelligence backed by seasoned field leadership across Namibia.",
+    "AI-assisted programme forecasting and cost controls backed by field leadership across Namibia.",
   market: "Namibia, nationwide",
   edition: "2027",
   capabilityStatementPdf: "/assets/aistudio/Tuppaman_Profile_Pattern_7fa53224.pdf",
@@ -69,53 +69,53 @@ export const COMPANY_IDENTITY = {
 
 export const COMPANY_DIRECTION = {
   vision:
-    "To become Namibia's most trusted AI-first independent project management and delivery firm.",
+    "Namibia's trusted AI-first independent project delivery firm.",
   mission:
-    "To turn investment decisions into delivered operating assets through AI-assisted planning telemetry, transparent project controls, independent representation, and disciplined execution.",
+    "Turn investment decisions into operating assets through transparent controls and disciplined execution.",
 } as const;
 
 export const GOVERNANCE_PILLARS = [
   {
     title: "Client-side loyalty",
-    detail: "Zero undisclosed contractor commissions or conflicts of interest.",
+    detail: "Zero undisclosed commissions or conflicts.",
   },
   {
-    title: "AI-verified reporting before commitment",
-    detail: "Structured cost, critical-path schedule, and risk models reviewed prior to capital lock-in.",
+    title: "Verified controls",
+    detail: "Cost, schedule, and risk models reviewed before commitment.",
   },
   {
     title: "Full auditability",
-    detail: "Complete audit trails across procurement, variations, and milestone sign-offs.",
+    detail: "Clear records across tenders, variations, and sign-offs.",
   },
 ] as const;
 
 export const AI_DELIVERY_PILLARS = [
   {
     code: "01",
-    title: "Predictive schedule modeling",
-    detail: "AI-assisted critical-path scenario testing flags lead-time bottlenecks weeks before site mobilization.",
+    title: "Predictive scheduling",
+    detail: "Critical-path modeling flags lead-time bottlenecks early.",
   },
   {
     code: "02",
-    title: "Real-time cost & variance intelligence",
-    detail: "Continuous tender benchmarking and variation tracking keep approved capital aligned with actual commitments.",
+    title: "Cost variance tracking",
+    detail: "Tender benchmarks and variations stay aligned with approved capital.",
   },
   {
     code: "03",
-    title: "Automated weekly decision packs",
-    detail: "Field logs, milestone photos, and pending approvals are compiled into concise executive briefs.",
+    title: "Weekly decision packs",
+    detail: "Site logs, photos, and pending approvals in one concise brief.",
   },
 ] as const;
 
 export const CONCEPT_PHASES = [
-  { step: "01", title: "Feasibility and planning" },
+  { step: "01", title: "Feasibility & planning" },
   { step: "02", title: "Procurement" },
   { step: "03", title: "Execution control" },
-  { step: "04", title: "Commissioning and operational handover" },
+  { step: "04", title: "Operational handover" },
 ] as const;
 
 export const STRATEGIC_ALLIANCE_STATEMENT =
-  "Operating as a dedicated sister company of Tangison Technologies CC (Reg. CC/2026/10147) in Windhoek alongside strategic field partner Mendozer Investments, Tuppaman unites AI-first independent project governance, enterprise software and networks, commercial construction, cooling, and turnkey sector delivery under one accountable mandate." as const;
+  "A sister company of Tangison Technologies CC (Reg. CC/2026/10147) in Windhoek alongside delivery partner Mendozer Investments, uniting AI project governance, enterprise ICT, construction, and industrial systems across Namibia." as const;
 
 export interface StrategicPartner {
   id: string;
@@ -217,27 +217,27 @@ export const SERVICE_LINES: ServiceLine[] = [
     id: "project-development",
     step: "01",
     title: "Project Development",
-    purpose: "Concept, feasibility & business cases",
+    purpose: "Feasibility & business cases",
     description:
-      "Turn early investment ideas into clear briefs, site assessments, and bankable project cases before committing capital.",
+      "Turn investment ideas into clear briefs, site assessments, and bankable cases.",
     includes: [
-      "Concept scoping & site constraints",
-      "Technical & regulatory mapping",
-      "Feasibility & budget framing",
+      "Concept scoping & site checks",
+      "Permit & regulatory mapping",
+      "Budget framing",
     ],
-    outcome: "Decision clarity before long-term commitments.",
+    outcome: "Decision clarity before capital commitment.",
   },
   {
     id: "project-planning",
     step: "02",
     title: "Project Planning",
-    purpose: "Scope, schedules & delivery strategy",
+    purpose: "Scope, schedules & governance",
     description:
-      "Define work packages, realistic timelines, baseline budgets, and governance registers tailored to Namibian operating conditions.",
+      "Define work packages, realistic timelines, baseline budgets, and risk registers.",
     includes: [
       "Master critical-path programme",
-      "Resource & consultant structure",
-      "Risk & approval governance matrix",
+      "Specialist team structure",
+      "Risk & approval matrix",
     ],
     outcome: "An actionable blueprint before breaking ground.",
   },
@@ -245,13 +245,13 @@ export const SERVICE_LINES: ServiceLine[] = [
     id: "procurement-management",
     step: "03",
     title: "Procurement Management",
-    purpose: "Tenders, selection & appointments",
+    purpose: "Tenders & appointments",
     description:
-      "Coordinate transparent bidding, vendor comparisons, and specialist appointments with zero contractor kickbacks or markups.",
+      "Run transparent bidding and vendor evaluations with zero contractor markups.",
     includes: [
-      "Supplier & contractor shortlisting",
-      "Structured tender evaluation",
-      "Appointment & variation discipline",
+      "Contractor shortlisting",
+      "Tender comparison",
+      "Contract & variation discipline",
     ],
     outcome: "Competitive pricing and clean accountability.",
   },
@@ -259,27 +259,27 @@ export const SERVICE_LINES: ServiceLine[] = [
     id: "project-execution",
     step: "04",
     title: "Project Execution Management",
-    purpose: "Consultant, contractor & site coordination",
+    purpose: "Site & contractor coordination",
     description:
-      "Act as single-point client representative coordinating engineers, builders, equipment suppliers, and timelines on site.",
+      "Represent the client on site, synchronizing engineers, builders, and suppliers.",
     includes: [
-      "Multi-party interface control",
+      "Multi-party coordination",
       "Remote owner site verification",
       "Weekly progress leadership",
     ],
-    outcome: "Seamless coordination while you run your business.",
+    outcome: "Steady progress while you run your business.",
   },
   {
     id: "project-controls",
     step: "05",
     title: "Project Controls",
-    purpose: "Cost, schedule, risk & reporting",
+    purpose: "Cost, schedule & risk control",
     description:
-      "Maintain strict discipline over approved budgets, committed spend, forecast final cost, schedule variance, and changes.",
+      "Track approved budgets, forecast final cost, schedule variance, and changes.",
     includes: [
-      "Approved vs forecast cost tracking",
-      "Risk & issue escalation logs",
-      "Structured executive reporting",
+      "Approved vs forecast spend",
+      "Risk & issue escalation",
+      "Weekly executive reporting",
     ],
     outcome: "Complete financial and schedule visibility.",
   },
@@ -287,13 +287,13 @@ export const SERVICE_LINES: ServiceLine[] = [
     id: "project-recovery",
     step: "06",
     title: "Project Recovery",
-    purpose: "Diagnostics & distressed turnaround",
+    purpose: "Distressed project turnaround",
     description:
-      "Step into stalled, delayed, or over-budget projects to verify actual physical status, cost to completion, and corrective actions.",
+      "Audit stalled or over-budget projects to verify cost to complete and realign delivery.",
     includes: [
-      "Independent health check audit",
-      "True cost-to-complete forecast",
-      "Bottleneck & contractor realignment",
+      "Site health check audit",
+      "Cost-to-complete forecast",
+      "Contractor realignment",
     ],
     outcome: "Regained control and a realistic finish line.",
   },
@@ -301,15 +301,15 @@ export const SERVICE_LINES: ServiceLine[] = [
     id: "commissioning-handover",
     step: "07",
     title: "Commissioning & Handover",
-    purpose: "Operational readiness & closeout",
+    purpose: "Operational readiness",
     description:
-      "Manage equipment installation, ICT, permits, defects resolution, and closeout documentation past practical completion.",
+      "Coordinate equipment, ICT, permits, snag closeout, and handover through day one.",
     includes: [
-      "Equipment & ICT fit-out sequencing",
-      "Snag list & statutory clearances",
-      "As-built closeout & launch handover",
+      "Equipment & ICT sequencing",
+      "Snag clearance & permits",
+      "As-built closeout archive",
     ],
-    outcome: "Keys handed over ready for operation.",
+    outcome: "Keys handed over ready to operate.",
   },
 ];
 
@@ -321,11 +321,9 @@ export const SECTORS: SectorItem[] = [
     image: "/images/tangison_agribusiness.jpg",
     alt: "Namibian greenhouse, irrigation hub, and cold-chain facility model",
     manage:
-      "Establish greenhouse operations, irrigation schemes, processing hubs, and cold-chain facilities across Namibia from concept to harvest.",
-    deliverable:
-      "Unified scheduling across site prep, water, energy, greenhouse supply, technology, and launch.",
-    scopeToConfirm:
-      "Confirm water permits, environmental clearances, agronomists, and supplier warranties.",
+      "Greenhouses, irrigation schemes, and cold-chain hubs managed from concept to harvest.",
+    deliverable: "Unified site, water, power, and supplier schedule.",
+    scopeToConfirm: "Water permits, environmental clearances, and OEM warranties.",
   },
   {
     id: "manufacturing",
@@ -334,11 +332,9 @@ export const SECTORS: SectorItem[] = [
     image: "/images/tangison_manufacturing_1797161802326.jpg",
     alt: "Industrial manufacturing and processing facility model",
     manage:
-      "Coordinate processing plants, packaging facilities, and production lines uniting civil works with plant commissioning.",
-    deliverable:
-      "Synchronized civil readiness, machinery delivery, utilities, and commissioning sign-off.",
-    scopeToConfirm:
-      "Confirm OEM plant specs, electrical load approvals, and industrial safety compliance.",
+      "Processing plants and production lines uniting civil works with plant commissioning.",
+    deliverable: "Synchronized civil readiness and machinery sign-off.",
+    scopeToConfirm: "OEM specs, electrical load approvals, and safety compliance.",
   },
   {
     id: "technology",
@@ -347,11 +343,9 @@ export const SECTORS: SectorItem[] = [
     image: "/images/tangison_technology_1797161802441.jpg",
     alt: "Enterprise ICT, connectivity, and telemetry deployment model",
     manage:
-      "Deliver software rollouts, digitisation, site telemetry, connectivity, and physical security alongside Tangison Technologies.",
-    deliverable:
-      "Single technology and infrastructure schedule aligned with operational launch.",
-    scopeToConfirm:
-      "Confirm software/hardware vendors, telecom compliance, and support SLAs.",
+      "Software rollouts, connectivity, and site telemetry alongside Tangison Technologies.",
+    deliverable: "Single IT and infrastructure launch schedule.",
+    scopeToConfirm: "Vendor SLAs, hardware lead times, and telecom compliance.",
   },
   {
     id: "construction",
@@ -360,11 +354,9 @@ export const SECTORS: SectorItem[] = [
     image: "/images/tangison_construction_1797161801653.jpg",
     alt: "Commercial construction and structural development model",
     manage:
-      "Manage commercial developments, offices, workshops, and infrastructure coordination for private owners and institutions.",
-    deliverable:
-      "Governed programme, transparent cost tracking, and defect-free closeout.",
-    scopeToConfirm:
-      "Confirm registered architects, structural engineers, QS, and municipal approvals.",
+      "Commercial buildings, offices, and workshops for private owners and institutions.",
+    deliverable: "Governed programme, budget tracking, and snag-free closeout.",
+    scopeToConfirm: "Registered engineers, architects, QS, and municipal approvals.",
   },
   {
     id: "logistics",
@@ -373,11 +365,9 @@ export const SECTORS: SectorItem[] = [
     image: "/images/tangison_logistics_1797161803087.jpg",
     alt: "Freight distribution warehouse and logistics terminal model",
     manage:
-      "Establish warehouses, truck depots, workshops, and distribution centres across Namibian transport and port corridors.",
-    deliverable:
-      "Integrated civil, yard, racking, and operational readiness handover.",
-    scopeToConfirm:
-      "Confirm corridor clearances, zoning, municipal approvals, and transport operators.",
+      "Warehouses, truck depots, and distribution centres across Namibian transport corridors.",
+    deliverable: "Integrated civil, yard, racking, and operational handover.",
+    scopeToConfirm: "Zoning, corridor clearances, and municipal approvals.",
   },
   {
     id: "energy",
@@ -386,11 +376,9 @@ export const SECTORS: SectorItem[] = [
     image: "/images/tangison_energy.jpg",
     alt: "Renewable solar and clean energy support facility model",
     manage:
-      "Coordinate commercial solar, backup power, off-site resource depots, and water infrastructure with licensed engineering specialists.",
-    deliverable:
-      "Bankable briefs, multi-contractor alignment, and milestone-tracked delivery.",
-    scopeToConfirm:
-      "Confirm utility grid interconnect permits and licensed engineering sign-offs.",
+      "Commercial solar, backup power, and water systems with licensed engineers.",
+    deliverable: "Bankable briefs and milestone-tracked installation.",
+    scopeToConfirm: "Grid interconnect permits and licensed engineering sign-offs.",
   },
   {
     id: "tourism",
@@ -399,11 +387,9 @@ export const SECTORS: SectorItem[] = [
     image: "/images/tangison_cleaning_1797161802131.jpg",
     alt: "Hospitality lodge and commercial interior development model",
     manage:
-      "Coordinate lodges, accommodation builds, and hospitality upgrades protecting seasonal opening deadlines and build quality.",
-    deliverable:
-      "Phased build, FF&E fit-out coordination, and guest-ready operational handover.",
-    scopeToConfirm:
-      "Confirm environmental clearances, hospitality permits, and specialist fit-out vendors.",
+      "Lodges and hospitality builds protecting seasonal deadlines and finish quality.",
+    deliverable: "Phased build, FF&E fit-out, and guest-ready handover.",
+    scopeToConfirm: "Environmental clearances, permits, and fit-out vendors.",
   },
   {
     id: "enterprise",
@@ -412,11 +398,9 @@ export const SECTORS: SectorItem[] = [
     image: "/images/tangison_security_1797161802430.jpg",
     alt: "Enterprise branch establishment and commercial access hub model",
     manage:
-      "Manage new business establishment, branch rollouts, premises relocations, and government or corporate development programmes.",
-    deliverable:
-      "Clear scope, BIPA/NamRA/SSC alignment, compliance records, and operational readiness.",
-    scopeToConfirm:
-      "Confirm lease terms, statutory registrations, and licensed security/compliance partners.",
+      "New business launches, branch rollouts, and premises relocations nationwide.",
+    deliverable: "Aligned scope, statutory compliance, and day-one readiness.",
+    scopeToConfirm: "Leases, BIPA/NamRA/SSC filings, and licensed security partners.",
   },
 ];
 
@@ -489,43 +473,43 @@ export const DELIVERY_SEQUENCE: DeliveryStage[] = [
     step: "01",
     title: "Discover",
     description: "Clarify investment goals, constraints, and launch targets.",
-    clientReceives: "Project brief & readiness review",
+    clientReceives: "Readiness review",
   },
   {
     step: "02",
     title: "Define",
     description: "Establish technical scope, specialist team, and budget.",
-    clientReceives: "Project definition report",
+    clientReceives: "Definition report",
   },
   {
     step: "03",
     title: "Plan",
-    description: "Build the master programme, procurement plan, and risk log.",
-    clientReceives: "Project execution plan",
+    description: "Build master programme, procurement plan, and risk log.",
+    clientReceives: "Execution plan",
   },
   {
     step: "04",
     title: "Procure",
-    description: "Coordinate competitive tenders and transparent appointments.",
-    clientReceives: "Appointment & tender records",
+    description: "Coordinate competitive tenders and appointments.",
+    clientReceives: "Tender records",
   },
   {
     step: "05",
     title: "Deliver",
-    description: "Manage execution with strict schedule and cost reporting.",
-    clientReceives: "Weekly executive progress packs",
+    description: "Control site progress, cost, and variations weekly.",
+    clientReceives: "Weekly progress packs",
   },
   {
     step: "06",
     title: "Activate",
-    description: "Coordinate equipment, ICT, permits, and staff mobilization.",
-    clientReceives: "Operational readiness clearance",
+    description: "Sequence equipment, ICT, permits, and mobilization.",
+    clientReceives: "Operational clearance",
   },
   {
     step: "07",
     title: "Close",
-    description: "Clear snags, compile as-built records, and sign off accounts.",
-    clientReceives: "Project closeout archive",
+    description: "Resolve snags, as-built files, and final accounts.",
+    clientReceives: "Closeout archive",
   },
 ];
 
@@ -533,17 +517,17 @@ export const APPROACH_PRINCIPLES: ApproachPrinciple[] = [
   {
     title: "Independent by design",
     description:
-      "Zero undisclosed commissions or markups. Regulated engineering, architecture, and QS duties stay with licensed specialists.",
+      "Zero commissions or markups. Statutory roles remain with licensed specialists.",
   },
   {
     title: "Complete visibility",
     description:
-      "Every mandate tracks approved budget, forecast cost, milestones, risks, and pending decisions in one place.",
+      "Approved budget, forecast cost, milestones, and risks tracked in one place.",
   },
   {
-    title: "Where instinct meets precision",
+    title: "Instinct meets precision",
     description:
-      "Practical leadership on the ground backed by disciplined project controls until your operation is running.",
+      "On-site leadership and disciplined controls until your operation runs.",
   },
 ];
 
@@ -552,25 +536,23 @@ export const ENTRY_PACKAGES: EntryPackage[] = [
     id: "readiness",
     name: "Project Readiness Assessment",
     feeGuide: "From N$5,000",
-    timeline: "5–7 days",
-    idealFor: "Testing feasibility before committing capital",
+    timeline: "5 to 7 days",
+    idealFor: "Feasibility before committing capital",
     deliverables: [
-      "Scope & constraint brief",
-      "Key risks & permits map",
-      "Required specialist appointments",
-      "Preliminary timeline & steps",
+      "Scope & permits brief",
+      "Specialist requirements",
+      "Preliminary timeline",
     ],
   },
   {
     id: "execution-plan",
     name: "Project Execution Plan",
     feeGuide: "From N$15,000",
-    timeline: "2–3 weeks",
-    idealFor: "Preparing approved projects for procurement",
+    timeline: "2 to 3 weeks",
+    idealFor: "Approved projects entering procurement",
     deliverables: [
-      "Defined delivery strategy",
-      "Master project programme",
-      "Preliminary budget & tender plan",
+      "Master critical-path schedule",
+      "Budget & tender plan",
       "Risk & decision register",
     ],
   },
@@ -579,12 +561,11 @@ export const ENTRY_PACKAGES: EntryPackage[] = [
     name: "Independent Oversight",
     feeGuide: "From N$12,500 / month",
     timeline: "Monthly retainer",
-    idealFor: "Ongoing neutral control & remote representation",
+    idealFor: "Neutral control & remote representation",
     deliverables: [
       "Verified site inspections",
       "Budget & variation tracking",
       "Weekly photo & status packs",
-      "Decision & risk escalation",
     ],
   },
 ];

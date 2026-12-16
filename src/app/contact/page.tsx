@@ -20,7 +20,7 @@ export default function ContactPage() {
     <>
       <SubpageHero
         title="Start your project."
-        description="Submit a brief directly to contact@tpm.tangison.com or reach our delivery leadership across Namibia."
+        description="Send a project brief to contact@tpm.tangison.com or reach us directly across Namibia."
         maxTitleWidthClass="max-w-[14ch]"
         backgroundImage="/images/tangison_energy.jpg"
         backgroundAlt="Solar power and utility engineering development across Namibia"
@@ -93,7 +93,7 @@ export default function ContactPage() {
                   Tell us what you are planning.
                 </h2>
                 <p className="text-body text-[var(--ink-muted)] mb-6">
-                  Answer the readiness questions below to see a recommended entry appointment and send your brief to {SITE_CONTACT.email}.
+                  Complete the readiness selector below to route your brief to {SITE_CONTACT.email}.
                 </p>
                 <EnquiryForm initialMode="assessment" />
               </ScrollCraftBand>

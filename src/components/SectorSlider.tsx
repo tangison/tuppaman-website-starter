@@ -9,7 +9,6 @@ export function SectorSlider() {
   const [index, setIndex] = useState(0);
   const startX = useRef<number | null>(null);
   const total = SECTORS.length;
-  const active = SECTORS[index];
 
   function prev() {
     setIndex((p) => (p - 1 + total) % total);
@@ -39,16 +38,14 @@ export function SectorSlider() {
       className="space-y-6"
     >
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-        <div className="space-y-1">
-          <p className="text-ui-sm font-semibold text-[var(--accent)] tabular">
-            0{index + 1} / 0{total} · {active.tier}
-          </p>
-          <h2 className="text-heading font-semibold text-[var(--ink)]">
-            Interactive sector slider.
-          </h2>
-        </div>
+        <h2 className="text-heading font-semibold text-[var(--ink)]">
+          Select an industry.
+        </h2>
 
         <div className="flex items-center gap-2.5 self-start sm:self-auto">
+          <span className="text-ui-sm font-semibold text-[var(--accent)] tabular mr-1">
+            0{index + 1} / 0{total}
+          </span>
           <button
             type="button"
             onClick={prev}
@@ -131,7 +128,7 @@ export function SectorSlider() {
               }`}
             >
               <span
-                className={`block text-[12px] font-semibold tabular mb-0.5 ${
+                className={`block text-ui-sm font-semibold tabular mb-0.5 ${
                   activeSlide ? "text-[var(--accent-on-dark)]" : "text-[var(--accent)]"
                 }`}
               >

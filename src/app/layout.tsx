@@ -6,7 +6,6 @@ import { NavigationProgress } from "@/components/NavigationProgress";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { JsonLdGraph } from "@/components/JsonLdGraph";
-import { PrivacyConsentNotice } from "@/components/PrivacyConsentNotice";
 import { getCanonicalBaseUrl } from "@/lib/machineReadable";
 
 const plusJakartaSans = Plus_Jakarta_Sans({
@@ -53,10 +52,11 @@ export const metadata: Metadata = {
   manifest: "/site.webmanifest",
   icons: {
     icon: [
-      { url: "/favicon.svg", type: "image/svg+xml" },
+      { url: "/favicon.ico", sizes: "any" },
       { url: "/assets/aistudio/wolf_icon_d027f6e4.png", type: "image/png" },
     ],
-    apple: [{ url: "/assets/aistudio/wolf_icon_d027f6e4.png", type: "image/png" }],
+    shortcut: ["/favicon.ico"],
+    apple: [{ url: "/assets/aistudio/wolf_favicon_512.png", type: "image/png" }],
   },
   openGraph: {
     type: "website",
@@ -109,7 +109,6 @@ export default function RootLayout({
           </main>
           <SiteFooter />
         </EnquiryProvider>
-        <PrivacyConsentNotice />
       </body>
     </html>
   );

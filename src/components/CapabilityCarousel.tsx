@@ -51,16 +51,14 @@ export function CapabilityCarousel() {
       className="space-y-8"
     >
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-[var(--border)] pb-5">
-        <div className="space-y-1.5">
-          <p className="text-ui-sm font-semibold text-[var(--accent)] tabular">
-            {active.step} / 0{count}
-          </p>
-          <h2 className="text-heading font-semibold text-[var(--ink)]">
-            Interactive capability carousel.
-          </h2>
-        </div>
+        <h2 className="text-heading font-semibold text-[var(--ink)]">
+          Seven core capabilities.
+        </h2>
 
         <div className="flex items-center gap-3 self-start sm:self-auto">
+          <span className="text-ui-sm font-semibold text-[var(--accent)] tabular mr-1">
+            {active.step} / 0{count}
+          </span>
           <button
             type="button"
             onClick={prevSlide}

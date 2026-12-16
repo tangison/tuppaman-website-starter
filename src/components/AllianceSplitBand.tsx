@@ -7,6 +7,7 @@ import { SITE_CONTACT } from "@/data/tuppaman";
 import { TuppamanLogo } from "@/components/TuppamanLogo";
 import { TangisonLogo } from "@/components/TangisonLogo";
 import { MendozerLogo } from "@/components/MendozerLogo";
+import { HeroEnquiryButton } from "@/components/HeroEnquiryButton";
 import { subscribeScroll } from "@/lib/scrollBus";
 
 export function AllianceSplitBand() {
@@ -58,21 +59,32 @@ export function AllianceSplitBand() {
               </span>
               <MendozerLogo tone="light" size="sm" />
             </div>
-            <h2 className="text-heading font-semibold text-[var(--ink)] max-w-[22ch]">
+            <h2 className="text-heading font-semibold text-[var(--ink)] max-w-[20ch]">
               Sister company of Tangison Technologies.
             </h2>
           </div>
 
-          <div className="lg:col-span-7 space-y-5 lg:border-l lg:border-[var(--border)] lg:pl-10">
-            <p className="text-body text-[var(--ink-muted)] max-w-[52ch]">
-              Operating as a dedicated sister company within the Tangison Technologies CC (Reg. CC/2026/10147) group alongside strategic field partner Mendozer Investments, Tuppaman pairs AI-first project governance with enterprise software, branch networks, construction, industrial cooling, and logistics capacity across Namibia.
+          <div className="lg:col-span-7 space-y-6 lg:border-l lg:border-[var(--border)] lg:pl-10">
+            <p className="text-body text-[var(--ink-muted)] max-w-[50ch]">
+              Part of Tangison Technologies CC (Reg. CC/2026/10147) alongside field partner Mendozer Investments, uniting AI project controls, enterprise ICT, construction, and industrial capacity across Namibia.
             </p>
-            <div className="flex flex-wrap items-center gap-6">
+            <div className="flex flex-wrap items-center gap-5">
+              <HeroEnquiryButton
+                label="Start a project"
+                sector="End-to-End Project Management"
+              />
               <Link
-                href="/about#partnership"
-                className="inline-flex items-center gap-1.5 text-ui-sm font-semibold text-[var(--accent)] underline decoration-[var(--accent)]/35 underline-offset-4 transition-[color] duration-200 hover:text-[var(--ink)]"
+                href="/about"
+                className="inline-flex items-center gap-1.5 text-ui-sm font-semibold text-[var(--ink)] underline decoration-[var(--border)] underline-offset-4 transition-[color] duration-200 hover:text-[var(--accent)]"
               >
-                <span>Group &amp; partners</span>
+                <span>Company profile</span>
+                <ArrowUpRight className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
+              </Link>
+              <Link
+                href="/client-portal"
+                className="inline-flex items-center gap-1.5 text-ui-sm font-medium text-[var(--ink-muted)] underline decoration-[var(--border)] underline-offset-4 transition-[color] duration-200 hover:text-[var(--ink)]"
+              >
+                <span>Client Portal</span>
                 <ArrowUpRight className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
               </Link>
               <a
@@ -82,15 +94,6 @@ export function AllianceSplitBand() {
                 className="inline-flex items-center gap-1.5 text-ui-sm font-medium text-[var(--ink-muted)] underline decoration-[var(--border)] underline-offset-4 transition-[color] duration-200 hover:text-[var(--ink)]"
               >
                 <span>tangison.com</span>
-                <ArrowUpRight className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
-              </a>
-              <a
-                href={SITE_CONTACT.mendozerUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-ui-sm font-medium text-[var(--ink-muted)] underline decoration-[var(--border)] underline-offset-4 transition-[color] duration-200 hover:text-[var(--ink)]"
-              >
-                <span>Mendozer Investments</span>
                 <ArrowUpRight className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
               </a>
             </div>
