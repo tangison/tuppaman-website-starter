@@ -63,7 +63,7 @@ export function DeliverySequence({
 
         <div
           aria-hidden="true"
-          className="h-px w-full bg-[var(--border-dark)] relative overflow-hidden"
+          className="h-0.5 w-full bg-[var(--border-dark)] relative overflow-hidden"
         >
           <div
             style={{ transform: "scaleX(var(--seq-p))" }}
@@ -102,7 +102,11 @@ export function DeliverySequence({
                   <span className="text-ui-sm text-[var(--on-dark-muted)]/80">
                     Client receives:{" "}
                   </span>
-                  <span className="text-ui-sm font-semibold text-[var(--on-dark)]">
+                  <span
+                    className={`text-ui-sm font-semibold transition-[color] duration-300 ${
+                      reached ? "text-[var(--accent-on-dark)]" : "text-[var(--on-dark)]"
+                    }`}
+                  >
                     {stage.clientReceives}
                   </span>
                 </div>

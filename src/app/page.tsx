@@ -66,7 +66,7 @@ export default function HomePage() {
             <HeroEnquiryButton
               label="Start a project"
               sector="End-to-End Project Management"
-              tone="light"
+              tone="accent"
             />
           </div>
         </div>
@@ -76,7 +76,7 @@ export default function HomePage() {
           style={{
             transform: "translate3d(0, calc(var(--hero-p) * -54px), 0)",
           }}
-          className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-2 bg-[var(--bg)] border-t border-[var(--accent)] will-change-transform scroll-craft-layer"
+          className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-1.5 bg-[var(--accent)] will-change-transform scroll-craft-layer"
         />
       </HeroParallax>
 

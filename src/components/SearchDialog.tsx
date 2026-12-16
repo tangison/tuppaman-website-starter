@@ -78,7 +78,7 @@ export function SearchDialog({ open, onClose }: SearchDialogProps) {
         id: "page-brand",
         category: "Brand Kit",
         title: "Email & Brand Kit (tpm.tangison.com)",
-        subtitle: "Live HTML email stationery, Namib Red Sand palette, and partner lockups",
+        subtitle: "Live HTML email stationery, Tuppaman Crimson palette, and partner lockups",
         href: "/brand",
         keywords: "email brand kit tpm.tangison.com contact@tpm.tangison.com palette swatches stationery",
       },

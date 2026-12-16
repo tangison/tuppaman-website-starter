@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Check, CheckCircle2, Copy, ShieldCheck } from "lucide-react";
+import { Check, CheckCircle2, Clock, Copy, ShieldCheck } from "lucide-react";
 import { SITE_CONTACT } from "@/data/tuppaman";
 
 interface EmailStatusResponse {
@@ -212,23 +212,45 @@ export function GmailSendAsSetup() {
         </div>
 
         {status && (
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 rounded-[var(--radius-md)] bg-[var(--bg)] border border-[var(--border)] p-4 text-ui-sm">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-ui-sm">
             {[
               { label: "Inbound MX", ready: status.dns.mxReady },
               { label: "SPF Record", ready: status.dns.spfReady },
               { label: "DKIM Signing", ready: status.dns.dkimReady },
               { label: "DMARC Policy", ready: status.dns.dmarcReady },
             ].map((item) => (
-              <div key={item.label} className="flex items-center gap-2">
-                <CheckCircle2
-                  className={`w-4 h-4 shrink-0 ${
-                    item.ready ? "text-[var(--accent)]" : "text-[var(--ink-muted)]"
-                  }`}
-                  strokeWidth={1.75}
-                  aria-hidden="true"
-                />
+              <div
+                key={item.label}
+                className={`flex items-center gap-2 rounded-[var(--radius-md)] border px-3.5 py-2.5 ${
+                  item.ready
+                    ? "border-[var(--semantic-success-border)] bg-[var(--semantic-success-bg)]"
+                    : "border-[var(--semantic-warning-border)] bg-[var(--semantic-warning-bg)]"
+                }`}
+              >
+                {item.ready ? (
+                  <CheckCircle2
+                    className="w-4 h-4 shrink-0 text-[var(--semantic-success)]"
+                    strokeWidth={1.75}
+                    aria-hidden="true"
+                  />
+                ) : (
+                  <Clock
+                    className="w-4 h-4 shrink-0 text-[var(--semantic-warning)]"
+                    strokeWidth={1.75}
+                    aria-hidden="true"
+                  />
+                )}
                 <span className="font-medium text-[var(--ink)]">
-                  {item.label}: {item.ready ? "Active" : "Pending"}
+                  {item.label}:{" "}
+                  <span
+                    className={
+                      item.ready
+                        ? "font-semibold text-[var(--semantic-success)]"
+                        : "font-semibold text-[var(--semantic-warning)]"
+                    }
+                  >
+                    {item.ready ? "Active" : "Pending"}
+                  </span>
                 </span>
               </div>
             ))}
@@ -258,8 +280,8 @@ export function GmailSendAsSetup() {
                 >
                   {isCopied ? (
                     <>
-                      <Check className="w-3.5 h-3.5 text-[var(--accent)]" aria-hidden="true" />
-                      <span>Copied</span>
+                      <Check className="w-3.5 h-3.5 text-[var(--semantic-success)]" aria-hidden="true" />
+                      <span className="text-[var(--semantic-success)] font-semibold">Copied</span>
                     </>
                   ) : (
                     <>
@@ -315,8 +337,10 @@ export function GmailSendAsSetup() {
                     aria-label={`Copy host ${rec.host}`}
                     className="inline-flex items-center gap-1 rounded-full border border-[var(--border)] bg-[var(--surface-elevated)] px-2.5 py-1 text-ui-sm font-medium text-[var(--ink)] hover:border-[var(--ink)] shrink-0 cursor-pointer"
                   >
-                    {isHostCopied ? <Check className="w-3 h-3 text-[var(--accent)]" /> : <Copy className="w-3 h-3 text-[var(--accent)]" />}
-                    <span>{isHostCopied ? "Copied" : "Host"}</span>
+                    {isHostCopied ? <Check className="w-3 h-3 text-[var(--semantic-success)]" /> : <Copy className="w-3 h-3 text-[var(--accent)]" />}
+                    <span className={isHostCopied ? "text-[var(--semantic-success)] font-semibold" : ""}>
+                      {isHostCopied ? "Copied" : "Host"}
+                    </span>
                   </button>
                 </div>
                 <div className="lg:col-span-4 flex items-center justify-between gap-2 min-w-0">
@@ -327,8 +351,10 @@ export function GmailSendAsSetup() {
                     aria-label={`Copy value for ${rec.host}`}
                     className="inline-flex items-center gap-1 rounded-full border border-[var(--border)] bg-[var(--surface-elevated)] px-2.5 py-1 text-ui-sm font-medium text-[var(--ink)] hover:border-[var(--ink)] shrink-0 cursor-pointer"
                   >
-                    {isValCopied ? <Check className="w-3 h-3 text-[var(--accent)]" /> : <Copy className="w-3 h-3 text-[var(--accent)]" />}
-                    <span>{isValCopied ? "Copied" : "Value"}</span>
+                    {isValCopied ? <Check className="w-3 h-3 text-[var(--semantic-success)]" /> : <Copy className="w-3 h-3 text-[var(--accent)]" />}
+                    <span className={isValCopied ? "text-[var(--semantic-success)] font-semibold" : ""}>
+                      {isValCopied ? "Copied" : "Value"}
+                    </span>
                   </button>
                 </div>
                 <div className="lg:col-span-3 text-[var(--ink-muted)]">{rec.purpose}</div>

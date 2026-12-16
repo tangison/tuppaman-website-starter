@@ -22,7 +22,7 @@ export default function OpenGraphImage() {
           color: "#f6f4ef",
           padding: "64px 72px",
           fontFamily: "system-ui, -apple-system, sans-serif",
-          borderBottom: "10px solid #9e3b24",
+          borderBottom: "10px solid #c8102e",
         }}
       >
         <div
@@ -45,7 +45,7 @@ export default function OpenGraphImage() {
                 width: "18px",
                 height: "18px",
                 borderRadius: "999px",
-                backgroundColor: "#d6765c",
+                backgroundColor: "#f24848",
               }}
             />
             <span
@@ -61,7 +61,7 @@ export default function OpenGraphImage() {
           <span
             style={{
               fontSize: "20px",
-              color: "#d6765c",
+              color: "#f24848",
               fontWeight: 600,
             }}
           >

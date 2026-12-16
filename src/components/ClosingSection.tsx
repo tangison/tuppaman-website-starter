@@ -34,7 +34,7 @@ export function ClosingSection() {
         <button
           type="button"
           onClick={() => openEnquiry("End-to-End Project Management")}
-          className="inline-flex items-center gap-2 rounded-full bg-[var(--ink)] px-7 py-3.5 text-ui-sm font-semibold text-[var(--bg)] transition-[background-color,transform] duration-200 ease-[var(--ease-out-expo)] hover:bg-[var(--accent)] hover:text-[var(--surface-elevated)] self-start md:self-auto whitespace-nowrap shrink-0 cursor-pointer"
+          className="inline-flex items-center gap-2 rounded-full bg-[var(--accent)] px-7 py-3.5 text-ui-sm font-semibold text-[var(--surface-elevated)] transition-[background-color,transform] duration-200 ease-[var(--ease-out-expo)] hover:bg-[var(--accent-hover)] active:scale-[0.99] self-start md:self-auto whitespace-nowrap shrink-0 cursor-pointer"
         >
           <span>Start your project</span>
           <ArrowUpRight className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />

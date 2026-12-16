@@ -78,7 +78,7 @@ export function SubpageHero({
           />
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 bottom-0 h-2 bg-[var(--bg)] border-t border-[var(--accent)]"
+            className="pointer-events-none absolute inset-x-0 bottom-0 h-1.5 bg-[var(--accent)]"
           />
         </>
       ) : (

@@ -56,7 +56,11 @@ export function CapabilityLedger() {
         <h2 className="text-heading font-semibold text-[var(--ink)] max-w-[16ch]">
           Seven core capabilities.
         </h2>
-        <p className="text-body text-[var(--ink-muted)] max-w-[34ch] min-h-[3.2rem]">
+        <p
+          className={`text-body max-w-[34ch] min-h-[3.2rem] transition-[color] duration-200 ${
+            activeService ? "text-[var(--accent)] font-medium" : "text-[var(--ink-muted)]"
+          }`}
+        >
           {activeService
             ? activeService.outcome
             : "AI-first controls from feasibility to handover."}
@@ -64,7 +68,7 @@ export function CapabilityLedger() {
         <div className="pt-1">
           <Link
             href="/services"
-            className="inline-flex items-center gap-1.5 text-ui-sm font-semibold text-[var(--accent)] underline decoration-[var(--accent)]/35 underline-offset-4 transition-[color] duration-200 hover:text-[var(--ink)] whitespace-nowrap"
+            className="inline-flex items-center gap-1.5 text-ui-sm font-semibold text-[var(--accent)] underline decoration-[var(--accent)]/40 underline-offset-4 transition-[color] duration-200 hover:text-[var(--accent-hover)] whitespace-nowrap"
           >
             <span>Services &amp; packages</span>
             <ArrowUpRight className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
@@ -90,7 +94,7 @@ export function CapabilityLedger() {
                 opacity: isReached ? 1 : 0.48,
                 transform: isFocused ? "translate3d(4px, 0, 0)" : "translate3d(0, 0, 0)",
               }}
-              className="group py-4 px-2 sm:px-3 grid grid-cols-12 gap-4 items-baseline transition-[opacity,transform,background-color] duration-250 ease-[var(--ease-out-expo)] hover:bg-[var(--surface)]/55"
+              className="group py-4 px-3 grid grid-cols-12 gap-4 items-baseline transition-[opacity,transform,background-color] duration-250 ease-[var(--ease-out-expo)] hover:bg-[var(--accent-soft)]"
             >
               <span className="col-span-2 sm:col-span-1 text-ui-sm font-semibold tabular text-[var(--accent)]">
                 {service.step}
@@ -98,7 +102,7 @@ export function CapabilityLedger() {
               <h3 className="col-span-10 sm:col-span-5 font-display text-body font-semibold text-[var(--ink)] group-hover:text-[var(--accent)] transition-[color] duration-150">
                 {service.title}
               </h3>
-              <p className="col-span-10 col-start-3 sm:col-span-5 sm:col-start-auto text-ui-sm text-[var(--ink-muted)]">
+              <p className="col-span-10 col-start-3 sm:col-span-5 sm:col-start-auto text-ui-sm text-[var(--ink-muted)] group-hover:text-[var(--ink)] transition-[color] duration-150">
                 {service.purpose}
               </p>
               <div className="hidden sm:flex sm:col-span-1 justify-end">

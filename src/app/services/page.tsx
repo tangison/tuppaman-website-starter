@@ -34,7 +34,7 @@ export default function ServicesPage() {
           <HeroEnquiryButton
             label="Discuss scope"
             sector="End-to-End Project Management"
-            tone="light"
+            tone="accent"
           />
         }
       />
@@ -62,50 +62,62 @@ export default function ServicesPage() {
             </p>
           </ScrollCraftBand>
 
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-10">
-            {ENTRY_PACKAGES.map((pkg) => (
-              <ScrollCraftBand
-                key={pkg.id}
-                variant="rule"
-                className="flex flex-col justify-between space-y-6"
-              >
-                <div className="space-y-4">
-                  <h3 className="text-heading font-semibold text-[var(--ink)]">
-                    {pkg.name}
-                  </h3>
-                  <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                    <p className="font-display text-body font-semibold text-[var(--accent)] tabular">
-                      {pkg.feeGuide}
-                    </p>
-                    <span aria-hidden="true" className="text-[var(--ink-muted)]">·</span>
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8">
+            {ENTRY_PACKAGES.map((pkg, idx) => {
+              const isFeatured = idx === 1;
+              return (
+                <ScrollCraftBand
+                  key={pkg.id}
+                  className={`flex flex-col justify-between space-y-6 rounded-[var(--radius-md)] border p-6 sm:p-7 ${
+                    isFeatured
+                      ? "bg-[var(--surface-tint)] border-[var(--accent-border)]"
+                      : "bg-[var(--surface-elevated)] border-[var(--border)]"
+                  }`}
+                >
+                  <div className="space-y-4">
+                    {isFeatured && (
+                      <p className="text-ui-sm font-semibold text-[var(--accent)]">
+                        Most common starting scope
+                      </p>
+                    )}
+                    <h3 className="text-heading font-semibold text-[var(--ink)]">
+                      {pkg.name}
+                    </h3>
+                    <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                      <p className="font-display text-body font-semibold text-[var(--accent)] tabular">
+                        {pkg.feeGuide}
+                      </p>
+                      <span aria-hidden="true" className="text-[var(--ink-muted)]">·</span>
+                      <p className="text-ui-sm text-[var(--ink-muted)]">
+                        {pkg.timeline}
+                      </p>
+                    </div>
                     <p className="text-ui-sm text-[var(--ink-muted)]">
-                      {pkg.timeline}
+                      {pkg.idealFor}
                     </p>
+
+                    <ul className="space-y-2 pt-4 border-t border-[var(--border)] text-ui-sm text-[var(--ink)]">
+                      {pkg.deliverables.map((item) => (
+                        <li key={item} className="flex items-baseline gap-2">
+                          <span className="text-[var(--accent)] font-semibold" aria-hidden="true">
+                            /
+                          </span>
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
                   </div>
-                  <p className="text-ui-sm text-[var(--ink-muted)]">
-                    {pkg.idealFor}
-                  </p>
 
-                  <ul className="space-y-2 pt-4 border-t border-[var(--border)] text-ui-sm text-[var(--ink)]">
-                    {pkg.deliverables.map((item) => (
-                      <li key={item} className="flex items-baseline gap-2">
-                        <span className="text-[var(--accent)] font-semibold" aria-hidden="true">
-                          /
-                        </span>
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                <div className="pt-2">
-                  <HeroEnquiryButton
-                    label={`Book ${pkg.name}`}
-                    sector="Project Planning & Feasibility Coordination"
-                  />
-                </div>
-              </ScrollCraftBand>
-            ))}
+                  <div className="pt-2">
+                    <HeroEnquiryButton
+                      label={`Book ${pkg.name}`}
+                      sector="Project Planning & Feasibility Coordination"
+                      tone={isFeatured ? "accent" : "dark"}
+                    />
+                  </div>
+                </ScrollCraftBand>
+              );
+            })}
           </div>
         </div>
       </section>

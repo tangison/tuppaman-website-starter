@@ -369,8 +369,8 @@ export function renderPageMarkdown(
         "- Primary Canvas (Namib Bone): #F6F4EF",
         "- Secondary Surface (Limestone Linen): #ECEAE3",
         "- Primary Ink & Dark Ground (Namib Espresso): #140700",
-        "- Primary Accent (Namib Red Sand): #9E3B24",
-        "- Accent on Dark (Oxide Highlight): #D6765C",
+        "- Primary Accent (Tuppaman Crimson): #C8102E",
+        "- Accent on Dark (Vivid Crimson): #F24848",
         `- Verified Senders: contact@tpm.tangison.com, tangi@tpm.tangison.com -> routed via Cloudflare Email Routing & SPF/DKIM/DMARC.`,
         "",
       ].join("\n");

@@ -33,7 +33,7 @@ export default function GlobalError({
         }}
       >
         <main style={{ maxWidth: "560px", width: "100%" }}>
-          <p style={{ color: "#9e3b24", fontWeight: 600, fontSize: "14px", marginBottom: "8px" }}>
+          <p style={{ color: "#c8102e", fontWeight: 600, fontSize: "14px", marginBottom: "8px" }}>
             TUPPAMAN
           </p>
           <h1 style={{ fontSize: "32px", lineHeight: 1.15, margin: "0 0 12px" }}>
@@ -41,7 +41,7 @@ export default function GlobalError({
           </h1>
           <p style={{ color: "#524e4b", fontSize: "15px", lineHeight: 1.6, margin: "0 0 24px" }}>
             Please retry loading the page, or reach our project desk directly at{" "}
-            <a href={`mailto:${SITE_CONTACT.email}`} style={{ color: "#9e3b24", fontWeight: 600 }}>
+            <a href={`mailto:${SITE_CONTACT.email}`} style={{ color: "#c8102e", fontWeight: 600 }}>
               {SITE_CONTACT.email}
             </a>{" "}
             or {SITE_CONTACT.phoneDisplay}.

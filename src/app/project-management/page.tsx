@@ -30,7 +30,7 @@ export default function ProjectManagementPage() {
           <HeroEnquiryButton
             label="Start assessment"
             sector="End-to-End Project Management"
-            tone="light"
+            tone="accent"
           />
         }
       />

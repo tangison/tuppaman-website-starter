@@ -72,6 +72,7 @@ export function AllianceSplitBand() {
               <HeroEnquiryButton
                 label="Start a project"
                 sector="End-to-End Project Management"
+                tone="accent"
               />
               <Link
                 href="/about"

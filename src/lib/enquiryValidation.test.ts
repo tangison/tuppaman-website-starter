@@ -83,7 +83,7 @@ test("escapes HTML and avoids em dashes in branded tpm.tangison.com emails", () 
   assert.equal(brief.html.includes("contact@tpm.tangison.com"), true);
   assert.equal(brief.html.includes("\u2014"), false);
   assert.equal(receipt.html.includes("\u2014"), false);
-  assert.equal(receipt.html.includes("#9e3b24"), true);
+  assert.equal(receipt.html.includes("#c8102e"), true);
 });
 
 test("parses and deduplicates recipient lists with safe fallback", () => {

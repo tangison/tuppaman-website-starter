@@ -135,7 +135,7 @@ export function SectorExplorer() {
             <div className="lg:col-span-4 space-y-4">
               <div
                 aria-hidden="true"
-                className="h-px w-full bg-[var(--border)] relative overflow-hidden"
+                className="h-0.5 w-full bg-[var(--border)] relative overflow-hidden"
               >
                 <div
                   style={{
@@ -167,10 +167,10 @@ export function SectorExplorer() {
                       tabIndex={selected ? 0 : -1}
                       onClick={() => selectSector(idx)}
                       onKeyDown={(e) => handleTabKeyDown(e, idx)}
-                      className={`w-full py-3 flex items-center justify-between gap-3 text-left text-ui-sm transition-[color] duration-150 cursor-pointer ${
+                      className={`w-full py-3 px-2.5 flex items-center justify-between gap-3 text-left text-ui-sm transition-[color,background-color] duration-150 cursor-pointer ${
                         selected
-                          ? "font-semibold text-[var(--accent)]"
-                          : "font-medium text-[var(--ink-muted)] hover:text-[var(--ink)]"
+                          ? "font-semibold text-[var(--accent)] bg-[var(--accent-soft)]"
+                          : "font-medium text-[var(--ink-muted)] hover:text-[var(--ink)] hover:bg-[var(--surface)]/70"
                       }`}
                     >
                       <span className="truncate">{sector.name}</span>
@@ -290,6 +290,7 @@ export function SectorExplorer() {
                     {activeSector.manage}
                   </p>
                   <p className="text-ui-sm text-[var(--ink)] font-medium pt-0.5">
+                    <span className="text-[var(--accent)] font-semibold mr-1.5">Deliverable:</span>
                     {activeSector.deliverable}
                   </p>
                 </div>

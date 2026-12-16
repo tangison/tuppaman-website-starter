@@ -6,7 +6,7 @@ import { useEnquiry } from "@/components/EnquiryProvider";
 interface HeroActionProps {
   label?: string;
   sector?: string;
-  tone?: "dark" | "light";
+  tone?: "dark" | "light" | "accent";
 }
 
 export function HeroEnquiryButton({
@@ -16,10 +16,15 @@ export function HeroEnquiryButton({
 }: HeroActionProps) {
   const { openEnquiry } = useEnquiry();
 
-  const surfaceStyles =
-    tone === "light"
-      ? "bg-[var(--bg)] text-[var(--ink)] hover:bg-[var(--accent)] hover:text-[var(--surface-elevated)]"
-      : "bg-[var(--ink)] text-[var(--bg)] hover:bg-[var(--accent)] hover:text-[var(--surface-elevated)]";
+  let surfaceStyles =
+    "bg-[var(--ink)] text-[var(--bg)] hover:bg-[var(--accent)] hover:text-[var(--surface-elevated)]";
+  if (tone === "light") {
+    surfaceStyles =
+      "bg-[var(--bg)] text-[var(--ink)] hover:bg-[var(--accent)] hover:text-[var(--surface-elevated)]";
+  } else if (tone === "accent") {
+    surfaceStyles =
+      "bg-[var(--accent)] text-[var(--surface-elevated)] hover:bg-[var(--accent-hover)]";
+  }
 
   return (
     <button

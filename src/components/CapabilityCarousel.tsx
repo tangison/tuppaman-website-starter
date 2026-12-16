@@ -94,13 +94,13 @@ export function CapabilityCarousel() {
               onClick={() => setActiveIndex(idx)}
               className={`text-left rounded-[var(--radius-sm)] border p-3 transition-[background-color,color,border-color] duration-200 cursor-pointer flex flex-col justify-between gap-1.5 ${
                 isCurrent
-                  ? "border-[var(--ink)] bg-[var(--ink)] text-[var(--on-dark)]"
-                  : "border-[var(--border)] bg-[var(--surface-elevated)] text-[var(--ink)] hover:border-[var(--ink)]/50"
+                  ? "border-[var(--accent)] bg-[var(--accent)] text-[var(--surface-elevated)]"
+                  : "border-[var(--border)] bg-[var(--surface-elevated)] text-[var(--ink)] hover:border-[var(--accent)]/60"
               }`}
             >
               <span
                 className={`text-ui-sm font-semibold tabular ${
-                  isCurrent ? "text-[var(--accent-on-dark)]" : "text-[var(--accent)]"
+                  isCurrent ? "text-[var(--surface-elevated)]/90" : "text-[var(--accent)]"
                 }`}
               >
                 {service.step}
@@ -158,7 +158,7 @@ export function CapabilityCarousel() {
                 </ul>
 
                 <div className="pt-2">
-                  <HeroEnquiryButton label={`Enquire: ${service.title}`} sector={service.title} />
+                  <HeroEnquiryButton label={`Enquire: ${service.title}`} sector={service.title} tone="accent" />
                 </div>
               </div>
             </article>

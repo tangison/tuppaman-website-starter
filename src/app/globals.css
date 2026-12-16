@@ -1,25 +1,42 @@
 @import "tailwindcss";
 
 :root {
-  /* Surfaces */
+  /* Surfaces (60% Warm Stone Canvas + 30% Structural Surfaces) */
   --bg: #f6f4ef;
   --bg-glass: rgba(246, 244, 239, 0.94);
   --surface: #eceae3;
+  --surface-tint: #faf3f3;
   --surface-elevated: #fefdfb;
   --surface-dark: #140700;
-  --surface-dark-alt: #1f140d;
-  --surface-dark-glass: rgba(20, 7, 0, 0.88);
+  --surface-dark-alt: #1f110a;
+  --surface-dark-glass: rgba(20, 7, 0, 0.9);
 
   /* Ink & Contrast */
   --ink: #140700;
   --ink-muted: #524e4b;
   --on-dark: #f6f4ef;
-  --on-dark-muted: #c2beb6;
+  --on-dark-muted: #c8c3bb;
 
-  /* Namib Red Sand Accent */
-  --accent: #9e3b24;
-  --accent-hover: #7d2c1a;
-  --accent-on-dark: #d6765c;
+  /* 10% Brand Crimson Accent (OKLCH calibrated real red) */
+  --accent: #c8102e;
+  --accent-hover: #a10b23;
+  --accent-soft: rgba(200, 16, 46, 0.08);
+  --accent-border: rgba(200, 16, 46, 0.3);
+  --accent-on-dark: #f24848;
+  --accent-on-dark-soft: rgba(242, 72, 72, 0.14);
+
+  /* Semantic State Tokens (Paired always with icons/labels) */
+  --semantic-success: #166534;
+  --semantic-success-on-dark: #4ade80;
+  --semantic-success-bg: #ecfdf5;
+  --semantic-success-border: rgba(22, 101, 52, 0.28);
+  --semantic-warning: #b45309;
+  --semantic-warning-bg: #fffbeb;
+  --semantic-warning-border: rgba(180, 83, 9, 0.28);
+  --semantic-info: #1d4ed8;
+  --semantic-info-on-dark: #60a5fa;
+  --semantic-info-bg: #eff6ff;
+  --semantic-info-border: rgba(29, 78, 216, 0.25);
 
   /* Borders */
   --border: rgba(20, 7, 0, 0.12);

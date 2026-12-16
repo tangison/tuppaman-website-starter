@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { Activity, ArrowUpRight, Camera, CheckCircle2, FolderCheck } from "lucide-react";
 import { SubpageHero } from "@/components/SubpageHero";
 import { ScrollCraftBand } from "@/components/ScrollCraftBand";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
@@ -16,10 +16,34 @@ export const metadata: Metadata = {
 };
 
 const PORTAL_CAPABILITIES = [
-  { title: "Approved budget & forecast cost", note: "Live cost tracking against baseline." },
-  { title: "AI schedule risk alerts", note: "Early critical-path slippage forecasting." },
-  { title: "Weekly photographic site log", note: "Timestamped inspection visual records." },
-  { title: "Decisions, risks & closeout files", note: "Signed approvals and handover archive." },
+  {
+    title: "Approved budget & forecast cost",
+    note: "Live cost tracking against baseline.",
+    status: "Active in weekly packs",
+    icon: CheckCircle2,
+    toneClass: "text-[var(--semantic-success)]",
+  },
+  {
+    title: "AI schedule risk alerts",
+    note: "Early critical-path slippage forecasting.",
+    status: "Predictive model",
+    icon: Activity,
+    toneClass: "text-[var(--semantic-info)]",
+  },
+  {
+    title: "Weekly photographic site log",
+    note: "Timestamped inspection visual records.",
+    status: "Site documentation",
+    icon: Camera,
+    toneClass: "text-[var(--accent)]",
+  },
+  {
+    title: "Decisions, risks & closeout files",
+    note: "Signed approvals and handover archive.",
+    status: "Audit archive",
+    icon: FolderCheck,
+    toneClass: "text-[var(--ink)]",
+  },
 ] as const;
 
 export default function ClientPortalPage() {
@@ -35,7 +59,7 @@ export default function ClientPortalPage() {
           <HeroEnquiryButton
             label="Notify me at launch"
             sector="End-to-End Project Management"
-            tone="light"
+            tone="accent"
           />
         }
       />
@@ -59,19 +83,26 @@ export default function ClientPortalPage() {
             </div>
 
             <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-y border-[var(--border)] divide-y sm:divide-y-0 sm:divide-x divide-[var(--border)]">
-              {PORTAL_CAPABILITIES.map((item) => (
-                <li
-                  key={item.title}
-                  className="py-6 sm:px-5 first:sm:pl-0 last:sm:pr-0 space-y-1.5"
-                >
-                  <p className="font-display text-body font-semibold text-[var(--ink)]">
-                    {item.title}
-                  </p>
-                  <p className="text-ui-sm text-[var(--ink-muted)]">
-                    {item.note}
-                  </p>
-                </li>
-              ))}
+              {PORTAL_CAPABILITIES.map((item) => {
+                const Icon = item.icon;
+                return (
+                  <li
+                    key={item.title}
+                    className="py-6 sm:px-5 first:sm:pl-0 last:sm:pr-0 space-y-2"
+                  >
+                    <p className={`inline-flex items-center gap-1.5 text-ui-sm font-semibold ${item.toneClass}`}>
+                      <Icon className="w-4 h-4 shrink-0" strokeWidth={1.75} aria-hidden="true" />
+                      <span>{item.status}</span>
+                    </p>
+                    <p className="font-display text-body font-semibold text-[var(--ink)]">
+                      {item.title}
+                    </p>
+                    <p className="text-ui-sm text-[var(--ink-muted)]">
+                      {item.note}
+                    </p>
+                  </li>
+                );
+              })}
             </ul>
 
             <div className="flex flex-wrap items-center gap-6">

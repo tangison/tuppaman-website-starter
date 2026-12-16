@@ -105,7 +105,7 @@ export function SectorSlider() {
                 <HeroEnquiryButton
                   label="Discuss sector"
                   sector={sector.name}
-                  tone="light"
+                  tone="accent"
                 />
               </div>
             </div>
@@ -123,20 +123,20 @@ export function SectorSlider() {
               onClick={() => setIndex(idx)}
               className={`text-left rounded-[var(--radius-sm)] border px-3 py-2.5 text-ui-sm font-medium transition-[background-color,color,border-color] duration-150 cursor-pointer ${
                 activeSlide
-                  ? "border-[var(--ink)] bg-[var(--ink)] text-[var(--on-dark)]"
-                  : "border-[var(--border)] bg-[var(--surface-elevated)] text-[var(--ink-muted)] hover:text-[var(--ink)] hover:border-[var(--ink)]/50"
+                  ? "border-[var(--accent)] bg-[var(--accent)] text-[var(--surface-elevated)]"
+                  : "border-[var(--border)] bg-[var(--surface-elevated)] text-[var(--ink-muted)] hover:text-[var(--ink)] hover:border-[var(--accent)]/60"
               }`}
             >
               <span
                 className={`block text-ui-sm font-semibold tabular mb-0.5 ${
-                  activeSlide ? "text-[var(--accent-on-dark)]" : "text-[var(--accent)]"
+                  activeSlide ? "text-[var(--surface-elevated)]/90" : "text-[var(--accent)]"
                 }`}
               >
                 0{idx + 1}
               </span>
               <span
                 className={`block truncate font-semibold ${
-                  activeSlide ? "text-[var(--on-dark)]" : "text-[var(--ink)]"
+                  activeSlide ? "text-[var(--surface-elevated)]" : "text-[var(--ink)]"
                 }`}
               >
                 {sec.name}

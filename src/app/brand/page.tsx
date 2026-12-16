@@ -13,18 +13,20 @@ import { MendozerLogo } from "@/components/MendozerLogo";
 export const metadata: Metadata = {
   title: "Email & Brand Kit · tpm.tangison.com",
   description:
-    "Official Tuppaman communication system, Namib Red Sand palette, typography tokens, partner lockups, and live email specimens for contact@tpm.tangison.com.",
+    "Official Tuppaman communication system, Tuppaman Crimson palette, typography tokens, partner lockups, and live email specimens for contact@tpm.tangison.com.",
   alternates: {
     canonical: "/brand",
   },
 };
 
 const PALETTE_SWATCHES = [
-  { name: "Namib Bone", hex: "#F6F4EF", role: "Primary editorial canvas", darkText: true },
-  { name: "Limestone Linen", hex: "#ECEAE3", role: "Secondary quiet surface", darkText: true },
-  { name: "Namib Espresso", hex: "#140700", role: "Primary ink & dark rail", darkText: false },
-  { name: "Namib Red Sand", hex: "#9E3B24", role: "Primary brand accent", darkText: false },
-  { name: "Oxide Highlight", hex: "#D6765C", role: "Accent on espresso darks", darkText: false },
+  { name: "Warm Bone", hex: "#F6F4EF", role: "60% Editorial canvas", darkText: true },
+  { name: "Limestone Linen", hex: "#ECEAE3", role: "30% Structural surface", darkText: true },
+  { name: "Espresso Ink", hex: "#140700", role: "Primary ink & dark rail", darkText: false },
+  { name: "Tuppaman Crimson", hex: "#C8102E", role: "10% Real red CTA accent", darkText: false },
+  { name: "Vivid Crimson", hex: "#F24848", role: "Real red on espresso dark", darkText: false },
+  { name: "Verified Emerald", hex: "#166534", role: "Semantic success state", darkText: false },
+  { name: "Signal Cobalt", hex: "#1D4ED8", role: "AI readiness & info state", darkText: false },
 ] as const;
 
 export default function BrandKitPage() {
@@ -40,7 +42,7 @@ export default function BrandKitPage() {
           <a
             href={COMPANY_IDENTITY.capabilityStatementPdf}
             download="Tuppaman_Company_Profile_Capability_Statement_2027.pdf"
-            className="inline-flex items-center gap-2 rounded-full bg-[var(--bg)] px-5 py-2.5 text-ui-sm font-semibold text-[var(--ink)] transition-[background-color,color] duration-200 hover:bg-[var(--accent)] hover:text-[var(--surface-elevated)] whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-2 rounded-full bg-[var(--accent)] px-5 py-2.5 text-ui-sm font-semibold text-[var(--surface-elevated)] transition-[background-color,color] duration-200 hover:bg-[var(--bg)] hover:text-[var(--ink)] whitespace-nowrap shrink-0"
           >
             <Download className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
             <span>Capability Statement PDF</span>
@@ -62,7 +64,7 @@ export default function BrandKitPage() {
                 Dispatched from {SITE_CONTACT.email}.
               </h2>
               <p className="lg:col-span-6 text-ui-sm text-[var(--ink-muted)]">
-                Live Namib Red Sand HTML specimens aligned with the web system.
+                Live Tuppaman Crimson HTML specimens aligned with the web system.
               </p>
             </div>
 
@@ -78,7 +80,7 @@ export default function BrandKitPage() {
               Color tokens.
             </h2>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5">
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-7 gap-4">
               {PALETTE_SWATCHES.map((swatch) => (
                 <div
                   key={swatch.hex}
@@ -86,10 +88,10 @@ export default function BrandKitPage() {
                 >
                   <div
                     style={{ backgroundColor: swatch.hex }}
-                    className="h-24 w-full border-b border-[var(--border)]"
+                    className="h-20 w-full border-b border-[var(--border)]"
                   />
-                  <div className="p-4 space-y-1">
-                    <p className="font-display text-body font-semibold text-[var(--ink)]">
+                  <div className="p-3.5 space-y-1">
+                    <p className="font-display text-ui-sm font-semibold text-[var(--ink)]">
                       {swatch.name}
                     </p>
                     <p className="text-ui-sm font-semibold tabular text-[var(--accent)]">

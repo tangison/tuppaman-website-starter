@@ -1,7 +1,7 @@
 "use client";
 
 import React, { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
-import { ArrowUpRight, CheckCircle2, Loader2, Mail, Phone, X } from "lucide-react";
+import { ArrowUpRight, CheckCircle2, Compass, Loader2, Mail, Phone, X } from "lucide-react";
 import {
   INVESTMENT_BRACKETS,
   NAMIBIAN_REGIONS,
@@ -271,7 +271,7 @@ export function EnquiryForm({
           }}
           className={`rounded-full px-4 py-1.5 text-ui-sm font-medium whitespace-nowrap transition-[background-color,color] duration-150 cursor-pointer ${
             mode === "quick"
-              ? "bg-[var(--ink)] text-[var(--on-dark)]"
+              ? "bg-[var(--accent)] text-[var(--surface-elevated)]"
               : "text-[var(--ink-muted)] hover:text-[var(--ink)]"
           }`}
         >
@@ -288,7 +288,7 @@ export function EnquiryForm({
           }}
           className={`rounded-full px-4 py-1.5 text-ui-sm font-medium whitespace-nowrap transition-[background-color,color] duration-150 cursor-pointer ${
             mode === "assessment"
-              ? "bg-[var(--ink)] text-[var(--on-dark)]"
+              ? "bg-[var(--accent)] text-[var(--surface-elevated)]"
               : "text-[var(--ink-muted)] hover:text-[var(--ink)]"
           }`}
         >
@@ -533,10 +533,11 @@ export function EnquiryForm({
             </label>
           </div>
 
-          <div className="rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--surface)]/70 p-4 space-y-1">
-            <p className="text-ui-sm font-semibold text-[var(--accent)]">
-              {recommendation.title}
-            </p>
+          <div className="rounded-[var(--radius-md)] border border-[var(--semantic-info-border)] bg-[var(--semantic-info-bg)] p-4 space-y-1.5">
+            <div className="flex items-center gap-2 text-ui-sm font-semibold text-[var(--semantic-info)]">
+              <Compass className="w-4 h-4 shrink-0" strokeWidth={1.75} aria-hidden="true" />
+              <span>{recommendation.title}</span>
+            </div>
             <p className="text-ui-sm text-[var(--ink-muted)]">
               {recommendation.note}
             </p>
@@ -586,7 +587,7 @@ export function EnquiryForm({
           type="submit"
           data-testid="enquiry-submit"
           disabled={submitting}
-          className="inline-flex items-center gap-2 rounded-full bg-[var(--ink)] px-6 py-3.5 text-ui-sm font-semibold text-[var(--on-dark)] transition-[background-color,transform,opacity] duration-200 ease-[var(--ease-out-expo)] hover:bg-[var(--accent)] active:scale-[0.99] disabled:opacity-65 whitespace-nowrap shrink-0 cursor-pointer"
+          className="inline-flex items-center gap-2 rounded-full bg-[var(--accent)] px-6 py-3.5 text-ui-sm font-semibold text-[var(--surface-elevated)] transition-[background-color,transform,opacity] duration-200 ease-[var(--ease-out-expo)] hover:bg-[var(--accent-hover)] active:scale-[0.99] disabled:opacity-65 whitespace-nowrap shrink-0 cursor-pointer"
         >
           {submitting ? (
             <>
@@ -612,13 +613,13 @@ export function EnquiryForm({
         <div
           role="status"
           data-testid="enquiry-status"
-          className="rounded-[var(--radius-md)] border border-[var(--accent)]/35 bg-[var(--surface)] p-4 space-y-1.5"
+          className="rounded-[var(--radius-md)] border border-[var(--semantic-success-border)] bg-[var(--semantic-success-bg)] p-4 space-y-1.5"
         >
-          <div className="flex items-center gap-2 text-ui-sm font-semibold text-[var(--ink)]">
-            <CheckCircle2 className="w-4 h-4 text-[var(--accent)] shrink-0" aria-hidden="true" />
+          <div className="flex items-center gap-2 text-ui-sm font-semibold text-[var(--semantic-success)]">
+            <CheckCircle2 className="w-4 h-4 shrink-0" aria-hidden="true" />
             <span>Brief delivered to {SITE_CONTACT.email}</span>
           </div>
-          <p className="text-ui-sm text-[var(--ink-muted)]">
+          <p className="text-ui-sm text-[var(--ink)]">
             {sentResult.receiptSent
               ? `We have also emailed a confirmation copy from ${SITE_CONTACT.email} to ${email.trim()}.`
               : "Our team has received your project brief and will follow up shortly."}
