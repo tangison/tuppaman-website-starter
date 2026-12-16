@@ -60,13 +60,26 @@ async function sendViaBrevo(params: {
 }
 
 export async function POST(request: Request) {
+  const contentType = request.headers.get("content-type") || "";
+  if (!contentType.toLowerCase().includes("application/json")) {
+    return NextResponse.json(
+      { ok: false, error: "Unsupported Content-Type. Expected application/json." },
+      { status: 415 }
+    );
+  }
+
   const forwarded = request.headers.get("x-forwarded-for");
   const ip = forwarded ? forwarded.split(",")[0].trim() : request.headers.get("x-real-ip") || "unknown";
 
   if (!checkRateLimit(ip)) {
     return NextResponse.json(
       { ok: false, error: "Too many submissions from this connection. Please call 083 676 4338 or email contact@tpm.tangison.com directly." },
-      { status: 429 }
+      {
+        status: 429,
+        headers: {
+          "Retry-After": "900",
+        },
+      }
     );
   }
 

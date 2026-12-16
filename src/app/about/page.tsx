@@ -18,6 +18,7 @@ import {
 import { SubpageHero } from "@/components/SubpageHero";
 import { ScrollCraftBand } from "@/components/ScrollCraftBand";
 import { PrintDossierButton } from "@/components/PrintDossierButton";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { ClosingSection } from "@/components/ClosingSection";
 import { TuppamanLogo } from "@/components/TuppamanLogo";
 import { TangisonLogo } from "@/components/TangisonLogo";
@@ -27,6 +28,9 @@ export const metadata: Metadata = {
   title: "Company Profile & Capability Statement",
   description:
     "2027 corporate profile and capability statement for Tuppaman, an AI-first independent project management firm across Namibia in partnership with Tangison Technologies and Mendozer Investments.",
+  alternates: {
+    canonical: "/about",
+  },
 };
 
 const CORE_VALUES = [
@@ -69,6 +73,12 @@ export default function AboutPage() {
             <PrintDossierButton />
           </div>
         }
+      />
+
+      <Breadcrumbs
+        items={[{ label: "Home", href: "/" }]}
+        currentLabel="Company Profile"
+        currentPath="/about"
       />
 
       <section className="section-pad">

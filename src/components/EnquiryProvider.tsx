@@ -1,6 +1,6 @@
 "use client";
 
-import React, { createContext, useCallback, useContext, useEffect, useState } from "react";
+import React, { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
 import { ArrowUpRight, CheckCircle2, Loader2, Mail, Phone, X } from "lucide-react";
 import {
   INVESTMENT_BRACKETS,
@@ -52,12 +52,33 @@ export function EnquiryForm({
 
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [fieldErrors, setFieldErrors] = useState<{
+    name?: string;
+    phone?: string;
+    email?: string;
+    message?: string;
+  }>({});
   const [sentResult, setSentResult] = useState<{
     receiptSent: boolean;
     id?: string;
   } | null>(null);
   const [draftUrl, setDraftUrl] = useState<string | null>(null);
   const [whatsappUrl, setWhatsappUrl] = useState<string>(SITE_CONTACT.whatsappHref);
+
+  function validateField(field: "name" | "phone" | "email" | "message", rawValue: string) {
+    const val = rawValue.trim();
+    let msg: string | undefined;
+    if (field === "name" && val.length > 0 && val.length < 2) {
+      msg = "Please enter at least 2 characters for your full name.";
+    } else if (field === "phone" && val.length > 0 && val.length < 6) {
+      msg = "Please enter a valid contact phone number (at least 6 digits).";
+    } else if (field === "email" && val.length > 0 && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val)) {
+      msg = "Please enter a valid email address (for example, name@company.com).";
+    } else if (field === "message" && mode === "quick" && val.length > 0 && val.length < 5) {
+      msg = "Please include a brief note on what needs managing.";
+    }
+    setFieldErrors((prev) => ({ ...prev, [field]: msg }));
+  }
 
   useEffect(() => {
     setProjectType(initialType);
@@ -104,22 +125,27 @@ export function EnquiryForm({
     const cleanMessage = message.trim();
 
     if (cleanName.length < 2) {
+      setFieldErrors((prev) => ({ ...prev, name: "Please enter your full name." }));
       setError("Please enter your full name.");
       return;
     }
     if (cleanPhone.length < 6) {
+      setFieldErrors((prev) => ({ ...prev, phone: "Please enter a valid contact phone number." }));
       setError("Please enter a valid contact phone number.");
       return;
     }
     if (cleanEmail && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(cleanEmail)) {
+      setFieldErrors((prev) => ({ ...prev, email: "Please enter a valid email address." }));
       setError("Please enter a valid email address.");
       return;
     }
     if (mode === "quick" && cleanMessage.length < 5) {
+      setFieldErrors((prev) => ({ ...prev, message: "Please include a short note on what needs managing." }));
       setError("Please include a short note on what needs managing.");
       return;
     }
 
+    setFieldErrors({});
     setError(null);
     setSentResult(null);
     setSubmitting(true);
@@ -228,7 +254,7 @@ export function EnquiryForm({
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-5" noValidate>
+    <form onSubmit={handleSubmit} data-testid="enquiry-form" className="space-y-5" noValidate>
       <div
         role="tablist"
         aria-label="Enquiry mode"
@@ -296,10 +322,21 @@ export function EnquiryForm({
             required
             maxLength={100}
             value={name}
-            onChange={(e) => setName(e.target.value)}
+            aria-invalid={Boolean(fieldErrors.name)}
+            aria-describedby={fieldErrors.name ? "enquiry-name-error" : undefined}
+            onBlur={(e) => validateField("name", e.target.value)}
+            onChange={(e) => {
+              setName(e.target.value);
+              if (fieldErrors.name) setFieldErrors((prev) => ({ ...prev, name: undefined }));
+            }}
             placeholder="Full name"
             className="w-full rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--surface-elevated)] px-3.5 py-2.5 text-body text-[var(--ink)] placeholder:text-[var(--ink-muted)]/70 transition-[border-color] duration-200 focus:border-[var(--ink)]"
           />
+          {fieldErrors.name && (
+            <span id="enquiry-name-error" className="block text-xs text-[var(--accent)]">
+              {fieldErrors.name}
+            </span>
+          )}
         </label>
 
         <label className="block space-y-1.5">
@@ -308,15 +345,27 @@ export function EnquiryForm({
           </span>
           <input
             type="tel"
+            inputMode="tel"
             name="phone"
             autoComplete="tel"
             required
             maxLength={35}
             value={phone}
-            onChange={(e) => setPhone(e.target.value)}
+            aria-invalid={Boolean(fieldErrors.phone)}
+            aria-describedby={fieldErrors.phone ? "enquiry-phone-error" : undefined}
+            onBlur={(e) => validateField("phone", e.target.value)}
+            onChange={(e) => {
+              setPhone(e.target.value);
+              if (fieldErrors.phone) setFieldErrors((prev) => ({ ...prev, phone: undefined }));
+            }}
             placeholder="+264 81 ..."
             className="w-full rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--surface-elevated)] px-3.5 py-2.5 text-body text-[var(--ink)] placeholder:text-[var(--ink-muted)]/70 tabular transition-[border-color] duration-200 focus:border-[var(--ink)]"
           />
+          {fieldErrors.phone && (
+            <span id="enquiry-phone-error" className="block text-xs text-[var(--accent)]">
+              {fieldErrors.phone}
+            </span>
+          )}
         </label>
 
         <label className="block space-y-1.5">
@@ -325,14 +374,26 @@ export function EnquiryForm({
           </span>
           <input
             type="email"
+            inputMode="email"
             name="email"
             autoComplete="email"
             maxLength={160}
             value={email}
-            onChange={(e) => setEmail(e.target.value)}
+            aria-invalid={Boolean(fieldErrors.email)}
+            aria-describedby={fieldErrors.email ? "enquiry-email-error" : undefined}
+            onBlur={(e) => validateField("email", e.target.value)}
+            onChange={(e) => {
+              setEmail(e.target.value);
+              if (fieldErrors.email) setFieldErrors((prev) => ({ ...prev, email: undefined }));
+            }}
             placeholder="you@company.com"
             className="w-full rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--surface-elevated)] px-3.5 py-2.5 text-body text-[var(--ink)] placeholder:text-[var(--ink-muted)]/70 transition-[border-color] duration-200 focus:border-[var(--ink)]"
           />
+          {fieldErrors.email && (
+            <span id="enquiry-email-error" className="block text-xs text-[var(--accent)]">
+              {fieldErrors.email}
+            </span>
+          )}
         </label>
       </div>
 
@@ -493,7 +554,13 @@ export function EnquiryForm({
           required={mode === "quick"}
           maxLength={2000}
           value={message}
-          onChange={(e) => setMessage(e.target.value)}
+          aria-invalid={Boolean(fieldErrors.message)}
+          aria-describedby={fieldErrors.message ? "enquiry-message-error" : undefined}
+          onBlur={(e) => validateField("message", e.target.value)}
+          onChange={(e) => {
+            setMessage(e.target.value);
+            if (fieldErrors.message) setFieldErrors((prev) => ({ ...prev, message: undefined }));
+          }}
           placeholder={
             mode === "assessment"
               ? "What is your biggest concern (cost overruns, contractor coordination, approvals, remote oversight)?"
@@ -501,6 +568,11 @@ export function EnquiryForm({
           }
           className="w-full rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--surface-elevated)] px-3.5 py-2.5 text-body text-[var(--ink)] placeholder:text-[var(--ink-muted)]/70 transition-[border-color] duration-200 focus:border-[var(--ink)]"
         />
+        {fieldErrors.message && (
+          <span id="enquiry-message-error" className="block text-xs text-[var(--accent)]">
+            {fieldErrors.message}
+          </span>
+        )}
       </label>
 
       {error && (
@@ -509,13 +581,10 @@ export function EnquiryForm({
         </p>
       )}
 
-      <p className="text-ui-sm text-[var(--ink-muted)]">
-        Dispatches directly via {SITE_CONTACT.email}.
-      </p>
-
       <div className="pt-1 flex flex-wrap items-center gap-4">
         <button
           type="submit"
+          data-testid="enquiry-submit"
           disabled={submitting}
           className="inline-flex items-center gap-2 rounded-full bg-[var(--ink)] px-6 py-3.5 text-ui-sm font-semibold text-[var(--on-dark)] transition-[background-color,transform,opacity] duration-200 ease-[var(--ease-out-expo)] hover:bg-[var(--accent)] active:scale-[0.99] disabled:opacity-65 whitespace-nowrap shrink-0 cursor-pointer"
         >
@@ -533,11 +602,16 @@ export function EnquiryForm({
             </>
           )}
         </button>
+
+        <p className="text-ui-sm text-[var(--ink-muted)] max-w-[38ch]">
+          No obligation · Direct reply from Tangi&apos;s project desk via {SITE_CONTACT.email} within 1 business day.
+        </p>
       </div>
 
       {sentResult && (
         <div
           role="status"
+          data-testid="enquiry-status"
           className="rounded-[var(--radius-md)] border border-[var(--accent)]/35 bg-[var(--surface)] p-4 space-y-1.5"
         >
           <div className="flex items-center gap-2 text-ui-sm font-semibold text-[var(--ink)]">
@@ -602,20 +676,60 @@ export function EnquiryProvider({ children }: { children: React.ReactNode }) {
   const [selectedSector, setSelectedSector] = useState(
     "End-to-End Project Management"
   );
+  const dialogPanelRef = useRef<HTMLDivElement | null>(null);
+  const previousFocusRef = useRef<HTMLElement | null>(null);
 
   const openEnquiry = useCallback((defaultSector?: string) => {
+    previousFocusRef.current = document.activeElement as HTMLElement | null;
     setSelectedSector(defaultSector || "End-to-End Project Management");
     setIsOpen(true);
   }, []);
 
   const closeEnquiry = useCallback(() => {
     setIsOpen(false);
+    window.requestAnimationFrame(() => {
+      previousFocusRef.current?.focus();
+    });
   }, []);
 
   useEffect(() => {
     if (!isOpen) return;
+
+    const panel = dialogPanelRef.current;
+    const focusables = panel
+      ? Array.from(
+          panel.querySelectorAll<HTMLElement>(
+            'a[href], button:not([disabled]), textarea:not([disabled]), input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])'
+          )
+        )
+      : [];
+
+    if (focusables.length > 0) {
+      focusables[0].focus();
+    }
+
     const handleKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") closeEnquiry();
+      if (e.key === "Escape") {
+        closeEnquiry();
+        return;
+      }
+      if (e.key === "Tab" && panel) {
+        const items = Array.from(
+          panel.querySelectorAll<HTMLElement>(
+            'a[href], button:not([disabled]), textarea:not([disabled]), input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])'
+          )
+        );
+        if (items.length === 0) return;
+        const first = items[0];
+        const last = items[items.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
     };
     document.addEventListener("keydown", handleKey);
     document.body.style.overflow = "hidden";
@@ -633,13 +747,17 @@ export function EnquiryProvider({ children }: { children: React.ReactNode }) {
         <div
           className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-[var(--surface-dark)]/65 backdrop-blur-xs"
           role="dialog"
+          data-testid="enquiry-dialog"
           aria-modal="true"
           aria-labelledby="enquiry-dialog-title"
           onClick={(e) => {
             if (e.target === e.currentTarget) closeEnquiry();
           }}
         >
-          <div className="w-full max-w-2xl rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--bg)] p-6 sm:p-8 shadow-2xl max-h-[92vh] overflow-y-auto animate-stage">
+          <div
+            ref={dialogPanelRef}
+            className="w-full max-w-2xl rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--bg)] p-6 sm:p-8 shadow-2xl max-h-[92vh] overflow-y-auto animate-stage"
+          >
             <div className="flex items-start justify-between gap-4 pb-5 border-b border-[var(--border)]">
               <div>
                 <h2
@@ -656,7 +774,7 @@ export function EnquiryProvider({ children }: { children: React.ReactNode }) {
                 type="button"
                 onClick={closeEnquiry}
                 aria-label="Close project enquiry"
-                className="inline-flex items-center justify-center w-10 h-10 rounded-full border border-[var(--border)] text-[var(--ink)] transition-[background-color,color] duration-200 hover:bg-[var(--ink)] hover:text-[var(--on-dark)] shrink-0 cursor-pointer"
+                className="inline-flex items-center justify-center w-11 h-11 rounded-full border border-[var(--border)] text-[var(--ink)] transition-[background-color,color] duration-200 hover:bg-[var(--ink)] hover:text-[var(--on-dark)] shrink-0 cursor-pointer"
               >
                 <X className="w-5 h-5" strokeWidth={1.75} aria-hidden="true" />
               </button>

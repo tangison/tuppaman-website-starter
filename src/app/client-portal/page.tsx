@@ -3,12 +3,16 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { SubpageHero } from "@/components/SubpageHero";
 import { ScrollCraftBand } from "@/components/ScrollCraftBand";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { HeroEnquiryButton } from "@/components/HeroEnquiryButton";
 
 export const metadata: Metadata = {
   title: "Client Portal · Coming Soon",
   description:
     "The Tuppaman Client Portal is coming soon with AI-first live budgets, timelines, site logs, and approvals.",
+  alternates: {
+    canonical: "/client-portal",
+  },
 };
 
 const PORTAL_CAPABILITIES = [
@@ -34,6 +38,12 @@ export default function ClientPortalPage() {
             tone="light"
           />
         }
+      />
+
+      <Breadcrumbs
+        items={[{ label: "Home", href: "/" }]}
+        currentLabel="Client Portal"
+        currentPath="/client-portal"
       />
 
       <section className="section-pad">

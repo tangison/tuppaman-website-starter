@@ -170,10 +170,29 @@ export function SiteFooter() {
         </div>
 
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6 text-ui-sm text-[var(--on-dark)]/80">
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
-            <span>© {COMPANY_IDENTITY.edition} {COMPANY_IDENTITY.name}</span>
-            <span>{COMPANY_IDENTITY.sisterCompany} ({COMPANY_IDENTITY.parentReg})</span>
-            <span>{COMPANY_IDENTITY.market}</span>
+          <div className="space-y-2.5">
+            <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
+              <span>© {COMPANY_IDENTITY.edition} {COMPANY_IDENTITY.name}</span>
+              <span>{COMPANY_IDENTITY.sisterCompany} ({COMPANY_IDENTITY.parentReg})</span>
+              <span>{COMPANY_IDENTITY.market}</span>
+            </div>
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5 text-xs text-[var(--on-dark)]/70">
+              <Link href="/privacy" className="py-0.5 hover:text-[var(--on-dark)] underline decoration-white/20 underline-offset-4">
+                Privacy
+              </Link>
+              <Link href="/terms" className="py-0.5 hover:text-[var(--on-dark)] underline decoration-white/20 underline-offset-4">
+                Terms
+              </Link>
+              <Link href="/cookies" className="py-0.5 hover:text-[var(--on-dark)] underline decoration-white/20 underline-offset-4">
+                Cookies
+              </Link>
+              <Link href="/accessibility" className="py-0.5 hover:text-[var(--on-dark)] underline decoration-white/20 underline-offset-4">
+                Accessibility
+              </Link>
+              <a href="/llms.txt" className="py-0.5 hover:text-[var(--on-dark)] underline decoration-white/20 underline-offset-4">
+                llms.txt
+              </a>
+            </div>
           </div>
 
           <button

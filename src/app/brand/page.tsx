@@ -5,6 +5,7 @@ import { SubpageHero } from "@/components/SubpageHero";
 import { ScrollCraftBand } from "@/components/ScrollCraftBand";
 import { BrandEmailPreview } from "@/components/BrandEmailPreview";
 import { GmailSendAsSetup } from "@/components/GmailSendAsSetup";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { TuppamanLogo } from "@/components/TuppamanLogo";
 import { TangisonLogo } from "@/components/TangisonLogo";
 import { MendozerLogo } from "@/components/MendozerLogo";
@@ -13,6 +14,9 @@ export const metadata: Metadata = {
   title: "Email & Brand Kit · tpm.tangison.com",
   description:
     "Official Tuppaman communication system, Namib Red Sand palette, typography tokens, partner lockups, and live email specimens for contact@tpm.tangison.com.",
+  alternates: {
+    canonical: "/brand",
+  },
 };
 
 const PALETTE_SWATCHES = [
@@ -42,6 +46,12 @@ export default function BrandKitPage() {
             <span>Capability Statement PDF</span>
           </a>
         }
+      />
+
+      <Breadcrumbs
+        items={[{ label: "Home", href: "/" }]}
+        currentLabel="Email & Brand Kit"
+        currentPath="/brand"
       />
 
       <section className="section-pad">

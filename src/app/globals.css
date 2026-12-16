@@ -189,3 +189,23 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+@media (prefers-contrast: more) {
+  :root {
+    --ink-muted: #2a1f1a;
+    --on-dark-muted: #f0ede6;
+    --border: rgba(20, 7, 0, 0.34);
+    --border-dark: rgba(246, 244, 239, 0.34);
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible,
+  summary:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+  }
+}
+

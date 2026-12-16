@@ -8,12 +8,17 @@ import { ScrollCraftVideo } from "@/components/ScrollCraftVideo";
 import { ScrollCraftBand } from "@/components/ScrollCraftBand";
 import { HeroEnquiryButton } from "@/components/HeroEnquiryButton";
 import { DeliverySequence } from "@/components/DeliverySequence";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { AnswerFirstFaq } from "@/components/AnswerFirstFaq";
 import { ClosingSection } from "@/components/ClosingSection";
 
 export const metadata: Metadata = {
   title: "Services & Packages",
   description:
     "Seven AI-assisted project management capabilities and structured starting packages from concept development to operational handover across Namibia.",
+  alternates: {
+    canonical: "/services",
+  },
 };
 
 export default function ServicesPage() {
@@ -32,6 +37,12 @@ export default function ServicesPage() {
             tone="light"
           />
         }
+      />
+
+      <Breadcrumbs
+        items={[{ label: "Home", href: "/" }]}
+        currentLabel="Services & Packages"
+        currentPath="/services"
       />
 
       <section className="section-pad">
@@ -214,6 +225,8 @@ export default function ServicesPage() {
       </section>
 
       <DeliverySequence />
+
+      <AnswerFirstFaq />
 
       <ClosingSection />
     </>

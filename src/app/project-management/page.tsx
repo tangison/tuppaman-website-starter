@@ -5,12 +5,16 @@ import { SectorMasonry } from "@/components/SectorMasonry";
 import { ScrollCraftBand } from "@/components/ScrollCraftBand";
 import { HeroEnquiryButton } from "@/components/HeroEnquiryButton";
 import { DeliverySequence } from "@/components/DeliverySequence";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { ClosingSection } from "@/components/ClosingSection";
 
 export const metadata: Metadata = {
   title: "Industries & Delivery",
   description:
     "AI-first project management and advisory across eight Namibian industries from concept to operation.",
+  alternates: {
+    canonical: "/project-management",
+  },
 };
 
 export default function ProjectManagementPage() {
@@ -29,6 +33,12 @@ export default function ProjectManagementPage() {
             tone="light"
           />
         }
+      />
+
+      <Breadcrumbs
+        items={[{ label: "Home", href: "/" }]}
+        currentLabel="Industries & Delivery"
+        currentPath="/project-management"
       />
 
       <section className="section-pad">

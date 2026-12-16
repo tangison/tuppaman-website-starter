@@ -3,12 +3,16 @@ import { ArrowUpRight, Mail, Phone } from "lucide-react";
 import { SITE_CONTACT } from "@/data/tuppaman";
 import { SubpageHero } from "@/components/SubpageHero";
 import { ScrollCraftBand } from "@/components/ScrollCraftBand";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { EnquiryForm } from "@/components/EnquiryProvider";
 
 export const metadata: Metadata = {
   title: "Contact & Assessment",
   description:
     "Start a project readiness brief or reach Tuppaman directly at contact@tpm.tangison.com anywhere in Namibia.",
+  alternates: {
+    canonical: "/contact",
+  },
 };
 
 export default function ContactPage() {
@@ -20,6 +24,12 @@ export default function ContactPage() {
         maxTitleWidthClass="max-w-[14ch]"
         backgroundImage="/images/tangison_energy.jpg"
         backgroundAlt="Solar power and utility engineering development across Namibia"
+      />
+
+      <Breadcrumbs
+        items={[{ label: "Home", href: "/" }]}
+        currentLabel="Contact & Assessment"
+        currentPath="/contact"
       />
 
       <section className="section-pad">
