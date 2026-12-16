@@ -26,23 +26,34 @@ interface SmtpField {
   note: string;
 }
 
-const RESEND_SMTP_FIELDS: SmtpField[] = [
-  { id: "r-name", label: "Display Name", value: "Tuppaman", note: "Shown to recipients in Gmail & Outlook" },
-  { id: "r-email", label: "Email Address", value: SITE_CONTACT.email, note: "Verified sending & receiving address" },
-  { id: "r-host", label: "SMTP Server", value: "smtp.resend.com", note: "Use TLS or SSL encrypted transport" },
-  { id: "r-port", label: "Port (SSL / TLS)", value: "465", note: "465 (SSL) recommended in Gmail; 587 (TLS) also supported" },
-  { id: "r-user", label: "Username", value: "resend", note: "Exact literal string required by Resend SMTP" },
-  { id: "r-pass", label: "Password", value: "Use RESEND_API_KEY (re_...)", note: "Any verified Tangison Resend sending key from your secure vault" },
-];
+function buildSmtpFields(
+  provider: "resend" | "brevo",
+  mailbox: "contact" | "tangi"
+): SmtpField[] {
+  const displayName = mailbox === "tangi" ? "Tangi Iigonda" : "Tuppaman";
+  const emailAddress =
+    mailbox === "tangi" ? "tangi@tpm.tangison.com" : SITE_CONTACT.email;
 
-const BREVO_SMTP_FIELDS: SmtpField[] = [
-  { id: "b-name", label: "Display Name", value: "Tuppaman", note: "Verified sender ID 15 on Brevo" },
-  { id: "b-email", label: "Email Address", value: SITE_CONTACT.email, note: "Authenticated domain tpm.tangison.com" },
-  { id: "b-host", label: "SMTP Server", value: "smtp-relay.brevo.com", note: "Brevo SMTP relay host" },
-  { id: "b-port", label: "Port (TLS)", value: "587", note: "Secured connection using TLS in Gmail" },
-  { id: "b-user", label: "Username", value: "c2af72001@smtp-brevo.com", note: "Tangison Brevo SMTP login identifier" },
-  { id: "b-pass", label: "Password", value: "Paste your Brevo SMTP relay key", note: "Generated under Brevo SMTP & API settings (distinct from the REST API key)" },
-];
+  if (provider === "resend") {
+    return [
+      { id: "r-name", label: "Display Name", value: displayName, note: "Shown to recipients in Gmail & Outlook" },
+      { id: "r-email", label: "Email Address", value: emailAddress, note: "Forwards inbound mail to thanksiigonda@gmail.com" },
+      { id: "r-host", label: "SMTP Server", value: "smtp.resend.com", note: "Use TLS or SSL encrypted transport" },
+      { id: "r-port", label: "Port (SSL / TLS)", value: "465", note: "465 (SSL) recommended in Gmail; 587 (TLS) also supported" },
+      { id: "r-user", label: "Username", value: "resend", note: "Exact literal string required by Resend SMTP" },
+      { id: "r-pass", label: "Password", value: "Paste your verified Resend API key", note: "Full-access or sending key for tpm.tangison.com" },
+    ];
+  }
+
+  return [
+    { id: "b-name", label: "Display Name", value: displayName, note: mailbox === "tangi" ? "Verified sender ID 16 on Brevo" : "Verified sender ID 15 on Brevo" },
+    { id: "b-email", label: "Email Address", value: emailAddress, note: "Authenticated on tpm.tangison.com; forwards to thanksiigonda@gmail.com" },
+    { id: "b-host", label: "SMTP Server", value: "smtp-relay.brevo.com", note: "Brevo SMTP relay host" },
+    { id: "b-port", label: "Port (TLS)", value: "587", note: "Secured connection using TLS in Gmail" },
+    { id: "b-user", label: "Username", value: "c2af72001@smtp-brevo.com", note: "Tangison Brevo SMTP login identifier" },
+    { id: "b-pass", label: "Password", value: "Paste your Brevo SMTP relay key", note: "Generated under Brevo SMTP & API settings (distinct from the REST API key)" },
+  ];
+}
 
 const DNS_RECORDS = [
   {
@@ -84,6 +95,7 @@ const DNS_RECORDS = [
 
 export function GmailSendAsSetup() {
   const [provider, setProvider] = useState<"resend" | "brevo">("resend");
+  const [mailbox, setMailbox] = useState<"contact" | "tangi">("contact");
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [status, setStatus] = useState<EmailStatusResponse | null>(null);
 
@@ -110,53 +122,92 @@ export function GmailSendAsSetup() {
     }
   }
 
-  const fields = provider === "resend" ? RESEND_SMTP_FIELDS : BREVO_SMTP_FIELDS;
+  const fields = buildSmtpFields(provider, mailbox);
+  const activeAddress = mailbox === "tangi" ? "tangi@tpm.tangison.com" : SITE_CONTACT.email;
 
   return (
     <div className="space-y-10">
       <div className="rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--surface-elevated)] p-6 sm:p-8 space-y-6">
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-[var(--border)] pb-5">
+        <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-4 border-b border-[var(--border)] pb-5">
           <div className="space-y-1">
             <div className="inline-flex items-center gap-2 text-ui-sm font-semibold text-[var(--accent)]">
               <ShieldCheck className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
               <span>Gmail &ldquo;Send Mail As&rdquo; SMTP Configuration</span>
             </div>
             <h3 className="font-display text-heading font-semibold text-[var(--ink)]">
-              Send &amp; reply as {SITE_CONTACT.email} from Gmail.
+              Send &amp; reply as {activeAddress} from Gmail.
             </h3>
+            <p className="text-ui-sm text-[var(--ink-muted)]">
+              Both contact@tpm.tangison.com and tangi@tpm.tangison.com forward inbound mail to thanksiigonda@gmail.com.
+            </p>
           </div>
 
-          <div
-            role="tablist"
-            aria-label="SMTP provider selector"
-            className="inline-flex flex-wrap max-w-full rounded-full bg-[var(--surface)] p-1 border border-[var(--border)] self-start shrink-0"
-          >
-            <button
-              type="button"
-              role="tab"
-              aria-selected={provider === "resend"}
-              onClick={() => setProvider("resend")}
-              className={`rounded-full px-3 sm:px-4 py-1.5 text-ui-sm font-medium whitespace-nowrap transition-[background-color,color] duration-150 cursor-pointer ${
-                provider === "resend"
-                  ? "bg-[var(--ink)] text-[var(--on-dark)]"
-                  : "text-[var(--ink-muted)] hover:text-[var(--ink)]"
-              }`}
+          <div className="flex flex-wrap items-center gap-3 shrink-0">
+            <div
+              role="tablist"
+              aria-label="Mailbox alias selector"
+              className="inline-flex flex-wrap max-w-full rounded-full bg-[var(--surface)] p-1 border border-[var(--border)]"
             >
-              Resend SMTP (Primary)
-            </button>
-            <button
-              type="button"
-              role="tab"
-              aria-selected={provider === "brevo"}
-              onClick={() => setProvider("brevo")}
-              className={`rounded-full px-3 sm:px-4 py-1.5 text-ui-sm font-medium whitespace-nowrap transition-[background-color,color] duration-150 cursor-pointer ${
-                provider === "brevo"
-                  ? "bg-[var(--ink)] text-[var(--on-dark)]"
-                  : "text-[var(--ink-muted)] hover:text-[var(--ink)]"
-              }`}
+              <button
+                type="button"
+                role="tab"
+                aria-selected={mailbox === "contact"}
+                onClick={() => setMailbox("contact")}
+                className={`rounded-full px-3 sm:px-4 py-1.5 text-ui-sm font-medium whitespace-nowrap transition-[background-color,color] duration-150 cursor-pointer ${
+                  mailbox === "contact"
+                    ? "bg-[var(--accent)] text-[var(--surface-elevated)]"
+                    : "text-[var(--ink-muted)] hover:text-[var(--ink)]"
+                }`}
+              >
+                contact@tpm
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={mailbox === "tangi"}
+                onClick={() => setMailbox("tangi")}
+                className={`rounded-full px-3 sm:px-4 py-1.5 text-ui-sm font-medium whitespace-nowrap transition-[background-color,color] duration-150 cursor-pointer ${
+                  mailbox === "tangi"
+                    ? "bg-[var(--accent)] text-[var(--surface-elevated)]"
+                    : "text-[var(--ink-muted)] hover:text-[var(--ink)]"
+                }`}
+              >
+                tangi@tpm
+              </button>
+            </div>
+
+            <div
+              role="tablist"
+              aria-label="SMTP provider selector"
+              className="inline-flex flex-wrap max-w-full rounded-full bg-[var(--surface)] p-1 border border-[var(--border)] shrink-0"
             >
-              Brevo SMTP (Backup)
-            </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={provider === "resend"}
+                onClick={() => setProvider("resend")}
+                className={`rounded-full px-3 sm:px-4 py-1.5 text-ui-sm font-medium whitespace-nowrap transition-[background-color,color] duration-150 cursor-pointer ${
+                  provider === "resend"
+                    ? "bg-[var(--ink)] text-[var(--on-dark)]"
+                    : "text-[var(--ink-muted)] hover:text-[var(--ink)]"
+                }`}
+              >
+                Resend SMTP (Primary)
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={provider === "brevo"}
+                onClick={() => setProvider("brevo")}
+                className={`rounded-full px-3 sm:px-4 py-1.5 text-ui-sm font-medium whitespace-nowrap transition-[background-color,color] duration-150 cursor-pointer ${
+                  provider === "brevo"
+                    ? "bg-[var(--ink)] text-[var(--on-dark)]"
+                    : "text-[var(--ink-muted)] hover:text-[var(--ink)]"
+                }`}
+              >
+                Brevo SMTP (Backup)
+              </button>
+            </div>
           </div>
         </div>
 

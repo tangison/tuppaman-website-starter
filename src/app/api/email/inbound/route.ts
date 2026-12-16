@@ -92,12 +92,19 @@ export async function POST(request: Request) {
   }
 
   const received = (await receivedRes.json()) as ResendReceivedEmail;
-  const forwardToList = parseRecipientList(process.env.CONTACT_INBOX_EMAIL);
+  const forwardToList = parseRecipientList(
+    process.env.CONTACT_INBOX_EMAIL,
+    "thanksiigonda@gmail.com",
+    "tpm.tangison.com"
+  );
   const fromSender = process.env.EMAIL_FROM?.trim() || "Tuppaman <contact@tpm.tangison.com>";
 
   const originalFrom = received.from || event.data.from || "unknown@sender";
   const originalSubject = received.subject || event.data.subject || "(No subject)";
   const originalTo = (received.to || event.data.to || []).join(", ");
+  const mailboxTag = originalTo.toLowerCase().includes("tangi@")
+    ? "tangi@tpm.tangison.com"
+    : "tpm.tangison.com";
 
   const forwardRes = await fetch("https://api.resend.com/emails", {
     method: "POST",
@@ -109,7 +116,7 @@ export async function POST(request: Request) {
       from: fromSender,
       to: forwardToList,
       reply_to: originalFrom,
-      subject: `[tpm.tangison.com] ${originalSubject}`,
+      subject: `[${mailboxTag}] ${originalSubject}`,
       html: `<div style="font-family:sans-serif;padding:16px;background:#f6f4ef;color:#140700;border-bottom:2px solid #9e3b24;margin-bottom:16px;font-size:13px;">
         <strong>Inbound mail to ${escapeHtml(originalTo || "contact@tpm.tangison.com")}</strong><br/>
         From: ${escapeHtml(originalFrom)}

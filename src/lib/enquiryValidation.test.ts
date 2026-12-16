@@ -92,4 +92,12 @@ test("parses and deduplicates recipient lists with safe fallback", () => {
     parseRecipientList("one@example.com, two@example.com, one@example.com, invalid"),
     ["one@example.com", "two@example.com"]
   );
+  assert.deepEqual(
+    parseRecipientList("tangi@tpm.tangison.com, thanksiigonda@gmail.com", "thanksiigonda@gmail.com", "tpm.tangison.com"),
+    ["thanksiigonda@gmail.com"]
+  );
+  assert.deepEqual(
+    parseRecipientList("contact@tpm.tangison.com", "thanksiigonda@gmail.com", "tpm.tangison.com"),
+    ["thanksiigonda@gmail.com"]
+  );
 });

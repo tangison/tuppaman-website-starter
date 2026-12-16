@@ -136,13 +136,20 @@ export function checkRateLimit(
 
 export function parseRecipientList(
   raw: string | undefined,
-  fallback: string = "thanksiigonda@gmail.com"
+  fallback: string = "thanksiigonda@gmail.com",
+  excludeDomain?: string
 ): string[] {
   const source = (raw || "").trim();
   if (!source) return [fallback];
+  const blockedSuffix = excludeDomain ? `@${excludeDomain.toLowerCase()}` : "";
   const parsed = source
     .split(/[,\s;]+/)
     .map((item) => item.trim())
-    .filter((item) => item.length > 0 && isValidEmail(item));
+    .filter(
+      (item) =>
+        item.length > 0 &&
+        isValidEmail(item) &&
+        (!blockedSuffix || !item.toLowerCase().endsWith(blockedSuffix))
+    );
   return parsed.length > 0 ? Array.from(new Set(parsed)) : [fallback];
 }
