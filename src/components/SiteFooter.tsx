@@ -4,6 +4,7 @@ import Link from "next/link";
 import React, { useEffect, useRef } from "react";
 import { ArrowUp, ArrowUpRight } from "lucide-react";
 import { COMPANY_IDENTITY, SITE_CONTACT } from "@/data/tuppaman";
+import { TangisonLogo } from "@/components/TangisonLogo";
 import { subscribeScroll } from "@/lib/scrollBus";
 
 export function SiteFooter() {
@@ -171,6 +172,7 @@ export function SiteFooter() {
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6 text-ui-sm text-[var(--on-dark)]/80">
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
             <span>© {COMPANY_IDENTITY.edition} {COMPANY_IDENTITY.name}</span>
+            <span>{COMPANY_IDENTITY.sisterCompany} ({COMPANY_IDENTITY.parentReg})</span>
             <span>{COMPANY_IDENTITY.market}</span>
           </div>
 
@@ -184,7 +186,7 @@ export function SiteFooter() {
           </button>
         </div>
 
-        <div className="pt-6 border-t border-white/15 overflow-hidden">
+        <div className="pt-8 border-t border-white/15 overflow-hidden flex flex-col lg:flex-row lg:items-end justify-between gap-8">
           <div
             style={{
               opacity: "calc(0.25 + var(--foot-p) * 0.75)",
@@ -193,7 +195,7 @@ export function SiteFooter() {
               clipPath:
                 "inset(0% 0% calc((1 - var(--foot-p)) * 100%) 0%)",
             }}
-            className="w-1/2 max-w-[440px] will-change-transform origin-bottom-left scroll-craft-layer"
+            className="w-2/3 sm:w-1/2 max-w-[400px] will-change-transform origin-bottom-left scroll-craft-layer"
           >
             <img
               src="/assets/aistudio/tuppman_logo_6f27f07d.png"
@@ -202,6 +204,41 @@ export function SiteFooter() {
               height={428}
               className="w-full h-auto object-contain brightness-0 invert select-none"
             />
+          </div>
+
+          <div className="flex flex-col items-start lg:items-end gap-3 shrink-0">
+            <a
+              href={SITE_CONTACT.tangisonUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Tangison Technologies CC"
+              className="inline-flex flex-col items-start lg:items-end gap-2 group"
+            >
+              <span className="text-ui-sm font-medium text-[var(--on-dark)]/70 group-hover:text-[var(--on-dark)] transition-[color] duration-200">
+                A sister company of
+              </span>
+              <TangisonLogo tone="dark" size="md" />
+            </a>
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-1 text-ui-sm text-[var(--on-dark)]/75">
+              <a
+                href={SITE_CONTACT.tangisonUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 hover:text-[var(--accent-on-dark)] transition-[color] duration-200"
+              >
+                <span>tangison.com</span>
+                <ArrowUpRight className="w-3.5 h-3.5" strokeWidth={1.75} aria-hidden="true" />
+              </a>
+              <a
+                href={SITE_CONTACT.tangisonStudioUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 hover:text-[var(--accent-on-dark)] transition-[color] duration-200"
+              >
+                <span>studio.tangison.com</span>
+                <ArrowUpRight className="w-3.5 h-3.5" strokeWidth={1.75} aria-hidden="true" />
+              </a>
+            </div>
           </div>
         </div>
           </div>

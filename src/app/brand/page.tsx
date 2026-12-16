@@ -4,6 +4,7 @@ import { COMPANY_IDENTITY, SITE_CONTACT } from "@/data/tuppaman";
 import { SubpageHero } from "@/components/SubpageHero";
 import { ScrollCraftBand } from "@/components/ScrollCraftBand";
 import { BrandEmailPreview } from "@/components/BrandEmailPreview";
+import { GmailSendAsSetup } from "@/components/GmailSendAsSetup";
 import { TuppamanLogo } from "@/components/TuppamanLogo";
 import { TangisonLogo } from "@/components/TangisonLogo";
 import { MendozerLogo } from "@/components/MendozerLogo";
@@ -61,6 +62,10 @@ export default function BrandKitPage() {
             </div>
 
             <BrandEmailPreview />
+          </ScrollCraftBand>
+
+          <ScrollCraftBand variant="rule" className="space-y-8">
+            <GmailSendAsSetup />
           </ScrollCraftBand>
 
           <ScrollCraftBand variant="rule" className="space-y-8">

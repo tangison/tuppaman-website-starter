@@ -64,6 +64,10 @@ export default function HomePage() {
           }}
           className="relative z-10 wrap pt-28 pb-14 sm:pb-18 space-y-5 will-change-transform scroll-craft-layer"
         >
+          <p className="text-ui-sm font-semibold text-[var(--accent-on-dark)]">
+            A sister company of Tangison Technologies CC
+          </p>
+
           <h1 className="font-display font-bold text-hero text-[var(--on-dark)] max-w-[21ch]">
             From concept to completion. Managed with precision.
           </h1>
@@ -105,7 +109,7 @@ export default function HomePage() {
                 AI-assisted schedule forecasting, conflict-free governance, and zero undisclosed commissions across Namibia until day one of operation.
               </p>
 
-              <div className="pt-1">
+              <div className="pt-1 flex flex-wrap items-center gap-6">
                 <Link
                   href="/about"
                   className="inline-flex items-center gap-1.5 text-ui-sm font-semibold text-[var(--accent)] underline decoration-[var(--accent)]/35 underline-offset-4 transition-[color] duration-200 hover:text-[var(--ink)]"
@@ -113,6 +117,15 @@ export default function HomePage() {
                   <span>Company profile</span>
                   <ArrowUpRight className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
                 </Link>
+                <a
+                  href="https://tangison.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-ui-sm font-medium text-[var(--ink-muted)] underline decoration-[var(--border)] underline-offset-4 transition-[color] duration-200 hover:text-[var(--ink)]"
+                >
+                  <span>Tangison Technologies</span>
+                  <ArrowUpRight className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
+                </a>
               </div>
             </div>
 

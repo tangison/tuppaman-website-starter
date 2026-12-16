@@ -94,12 +94,12 @@ export default function AboutPage() {
                 </p>
               </div>
               <div className="py-6 sm:px-6 space-y-1">
-                <p className="text-ui-sm font-semibold text-[var(--accent)]">Strategic Partners</p>
+                <p className="text-ui-sm font-semibold text-[var(--accent)]">Tangison Group</p>
                 <p className="font-display text-body font-semibold text-[var(--ink)]">
-                  Tangison &amp; Mendozer
+                  Sister Company · Tangison
                 </p>
                 <p className="text-ui-sm text-[var(--ink-muted)]">
-                  Technology &amp; sector execution
+                  {COMPANY_IDENTITY.parentReg} · Mendozer partner
                 </p>
               </div>
               <div className="py-6 sm:pl-6 space-y-1">
@@ -199,8 +199,8 @@ export default function AboutPage() {
                 <span aria-hidden="true" className="text-[var(--accent-on-dark)] font-semibold">×</span>
                 <MendozerLogo tone="dark" size="sm" />
               </div>
-              <h2 className="text-heading font-semibold text-[var(--on-dark)] max-w-[22ch]">
-                Strategic Delivery Partners.
+              <h2 className="text-heading font-semibold text-[var(--on-dark)] max-w-[24ch]">
+                Sister company to Tangison Technologies.
               </h2>
               <p className="text-body text-[var(--on-dark-muted)] max-w-[56ch]">
                 {STRATEGIC_ALLIANCE_STATEMENT}

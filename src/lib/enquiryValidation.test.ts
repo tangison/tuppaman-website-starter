@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { checkRateLimit, validateEnquiryPayload } from "./enquiryValidation";
+import { checkRateLimit, parseRecipientList, validateEnquiryPayload } from "./enquiryValidation";
 import { buildClientReceiptEmail, buildTeamBriefEmail, escapeHtml } from "./emailTemplate";
 
 test("validates quick enquiry brief cleanly", () => {
@@ -84,4 +84,12 @@ test("escapes HTML and avoids em dashes in branded tpm.tangison.com emails", () 
   assert.equal(brief.html.includes("\u2014"), false);
   assert.equal(receipt.html.includes("\u2014"), false);
   assert.equal(receipt.html.includes("#9e3b24"), true);
+});
+
+test("parses and deduplicates recipient lists with safe fallback", () => {
+  assert.deepEqual(parseRecipientList(undefined, "desk@tpm.tangison.com"), ["desk@tpm.tangison.com"]);
+  assert.deepEqual(
+    parseRecipientList("one@example.com, two@example.com, one@example.com, invalid"),
+    ["one@example.com", "two@example.com"]
+  );
 });

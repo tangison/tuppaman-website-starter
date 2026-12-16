@@ -133,3 +133,16 @@ export function checkRateLimit(
   store.set(key, active);
   return true;
 }
+
+export function parseRecipientList(
+  raw: string | undefined,
+  fallback: string = "thanksiigonda@gmail.com"
+): string[] {
+  const source = (raw || "").trim();
+  if (!source) return [fallback];
+  const parsed = source
+    .split(/[,\s;]+/)
+    .map((item) => item.trim())
+    .filter((item) => item.length > 0 && isValidEmail(item));
+  return parsed.length > 0 ? Array.from(new Set(parsed)) : [fallback];
+}

@@ -1,6 +1,7 @@
 import crypto from "node:crypto";
 import { NextResponse } from "next/server";
 import { escapeHtml } from "@/lib/emailTemplate";
+import { parseRecipientList } from "@/lib/enquiryValidation";
 
 interface ResendWebhookPayload {
   type?: string;
@@ -91,7 +92,7 @@ export async function POST(request: Request) {
   }
 
   const received = (await receivedRes.json()) as ResendReceivedEmail;
-  const forwardTo = process.env.CONTACT_INBOX_EMAIL?.trim() || "thanksiigonda@gmail.com";
+  const forwardToList = parseRecipientList(process.env.CONTACT_INBOX_EMAIL);
   const fromSender = process.env.EMAIL_FROM?.trim() || "Tuppaman <contact@tpm.tangison.com>";
 
   const originalFrom = received.from || event.data.from || "unknown@sender";
@@ -106,7 +107,7 @@ export async function POST(request: Request) {
     },
     body: JSON.stringify({
       from: fromSender,
-      to: [forwardTo],
+      to: forwardToList,
       reply_to: originalFrom,
       subject: `[tpm.tangison.com] ${originalSubject}`,
       html: `<div style="font-family:sans-serif;padding:16px;background:#f6f4ef;color:#140700;border-bottom:2px solid #9e3b24;margin-bottom:16px;font-size:13px;">

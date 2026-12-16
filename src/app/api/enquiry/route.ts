@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { checkRateLimit, validateEnquiryPayload } from "@/lib/enquiryValidation";
+import { checkRateLimit, parseRecipientList, validateEnquiryPayload } from "@/lib/enquiryValidation";
 import { buildClientReceiptEmail, buildTeamBriefEmail, EMAIL_BRAND_TOKENS } from "@/lib/emailTemplate";
 
 async function sendViaResend(params: {
@@ -34,7 +34,7 @@ async function sendViaBrevo(params: {
   apiKey: string;
   fromEmail: string;
   fromName: string;
-  toEmail: string;
+  toEmails: string[];
   replyTo?: string;
   subject: string;
   html: string;
@@ -48,7 +48,7 @@ async function sendViaBrevo(params: {
     },
     body: JSON.stringify({
       sender: { email: params.fromEmail, name: params.fromName },
-      to: [{ email: params.toEmail }],
+      to: params.toEmails.map((email) => ({ email })),
       replyTo: params.replyTo ? { email: params.replyTo } : undefined,
       subject: params.subject,
       htmlContent: params.html,
@@ -100,7 +100,7 @@ export async function POST(request: Request) {
 
   const baseUrl = process.env.APP_URL?.trim() || EMAIL_BRAND_TOKENS.webPrimary;
   const fromAddress = process.env.EMAIL_FROM?.trim() || `Tuppaman <${EMAIL_BRAND_TOKENS.senderAddress}>`;
-  const inboxEmail = process.env.CONTACT_INBOX_EMAIL?.trim() || "thanksiigonda@gmail.com";
+  const inboxEmails = parseRecipientList(process.env.CONTACT_INBOX_EMAIL);
 
   const teamEmail = buildTeamBriefEmail(validated.data, baseUrl);
   const replyTo = validated.data.email || EMAIL_BRAND_TOKENS.senderAddress;
@@ -109,7 +109,7 @@ export async function POST(request: Request) {
     const primaryResult = await sendViaResend({
       apiKey: resendKey,
       from: fromAddress,
-      to: [inboxEmail],
+      to: inboxEmails,
       replyTo,
       subject: teamEmail.subject,
       html: teamEmail.html,
@@ -142,9 +142,9 @@ export async function POST(request: Request) {
   if (brevoKey) {
     const fallbackResult = await sendViaBrevo({
       apiKey: brevoKey,
-      fromEmail: "contact@tangison.com",
+      fromEmail: EMAIL_BRAND_TOKENS.senderAddress,
       fromName: "Tuppaman",
-      toEmail: inboxEmail,
+      toEmails: inboxEmails,
       replyTo,
       subject: teamEmail.subject,
       html: teamEmail.html,
@@ -156,9 +156,9 @@ export async function POST(request: Request) {
         const receipt = buildClientReceiptEmail(validated.data, baseUrl);
         await sendViaBrevo({
           apiKey: brevoKey,
-          fromEmail: "contact@tangison.com",
+          fromEmail: EMAIL_BRAND_TOKENS.senderAddress,
           fromName: "Tuppaman",
-          toEmail: validated.data.email,
+          toEmails: [validated.data.email],
           replyTo: EMAIL_BRAND_TOKENS.senderAddress,
           subject: receipt.subject,
           html: receipt.html,

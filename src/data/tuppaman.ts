@@ -52,6 +52,12 @@ export const COMPANY_IDENTITY = {
   ceo: "Tangi Iigonda",
   tagline: "Where instinct meets precision.",
   symbol: "The wolf",
+  sisterCompany: "A sister company of Tangison Technologies CC",
+  parentCompanyName: "Tangison Technologies CC",
+  parentReg: "CC/2026/10147",
+  parentOffice: "Windhoek West, Namibia",
+  parentUrl: "https://tangison.com",
+  studioUrl: "https://studio.tangison.com",
   positioning: "AI-First Independent Project Management & Delivery",
   promise: "One team. One point of accountability. Complete project visibility.",
   aiStatement:
@@ -109,7 +115,7 @@ export const CONCEPT_PHASES = [
 ] as const;
 
 export const STRATEGIC_ALLIANCE_STATEMENT =
-  "Tuppaman works in strategic partnership with Tangison Technologies and Mendozer Investments to unite AI-first independent project governance, enterprise ICT, commercial infrastructure, cooling, and turnkey sector delivery under one accountable mandate." as const;
+  "Operating as a dedicated sister company of Tangison Technologies CC (Reg. CC/2026/10147) in Windhoek alongside strategic field partner Mendozer Investments, Tuppaman unites AI-first independent project governance, enterprise software and networks, commercial construction, cooling, and turnkey sector delivery under one accountable mandate." as const;
 
 export interface StrategicPartner {
   id: string;
@@ -124,14 +130,14 @@ export const STRATEGIC_PARTNERS: StrategicPartner[] = [
   {
     id: "tangison",
     name: "Tangison Technologies",
-    role: "Technology, Systems & AI Partner",
-    url: "https://www.tangison.com/partners",
+    role: "Sister Company · Operational Software, AI & Networks (CC/2026/10147)",
+    url: "https://tangison.com",
     summary:
-      "Recognizes Tuppaman as its Namibian execution partner where physical infrastructure meets enterprise ICT, telemetry, software automation, and connected operations.",
+      "Tuppaman's sister technology company founded in Windhoek, engineering offline PostgreSQL software, Private AI systems, and FortiGate branch networks where physical projects connect to enterprise operations.",
     capabilities: [
-      "Enterprise ICT & network architecture",
-      "Automated field telemetry & software",
-      "Integrated technology handover",
+      "Offline PostgreSQL & enterprise systems",
+      "Self-hosted Private AI & branch telemetry",
+      "FortiGate networks & institutional handover",
     ],
   },
   {
@@ -158,6 +164,7 @@ export const SITE_CONTACT = {
   phoneHref: "tel:+264836764338",
   whatsappHref: "https://wa.me/264836764338",
   baseRegion: "Namibia",
+  tangisonUrl: "https://tangison.com",
   tangisonPartnersUrl: "https://www.tangison.com/partners",
   tangisonStudioUrl: "https://studio.tangison.com",
   mendozerUrl: "https://mendozer.com",
