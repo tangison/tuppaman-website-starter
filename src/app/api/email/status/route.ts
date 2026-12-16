@@ -28,11 +28,33 @@ async function resolveTxtWithFallback(hostname: string): Promise<string[]> {
   }
 }
 
+async function resolveMxWithFallback(hostname: string): Promise<string[]> {
+  try {
+    const records = await dns.resolveMx(hostname);
+    const hosts = records.map((r) => r.exchange).filter(Boolean);
+    if (hosts.length > 0) return hosts;
+  } catch {
+    // Fall back to Cloudflare DoH below
+  }
+
+  try {
+    const res = await fetch(
+      `https://cloudflare-dns.com/dns-query?name=${encodeURIComponent(hostname)}&type=MX`,
+      { headers: { accept: "application/dns-json" }, signal: AbortSignal.timeout(2500) }
+    );
+    if (!res.ok) return [];
+    const data = (await res.json()) as { Answer?: Array<{ data?: string }> };
+    return (data.Answer || []).map((a) => a.data || "").filter(Boolean);
+  } catch {
+    return [];
+  }
+}
+
 export async function GET() {
   const domain = EMAIL_BRAND_TOKENS.senderDomain;
 
-  const [mxRecords, flatTxt, flatDmarc, flatDkim] = await Promise.all([
-    dns.resolveMx(domain).catch(() => []),
+  const [mxHosts, flatTxt, flatDmarc, flatDkim] = await Promise.all([
+    resolveMxWithFallback(domain),
     resolveTxtWithFallback(domain),
     resolveTxtWithFallback(`_dmarc.${domain}`),
     resolveTxtWithFallback(`resend._domainkey.${domain}`),
@@ -46,7 +68,9 @@ export async function GET() {
     brevoConfigured: Boolean(process.env.BREVO_API_KEY?.trim()),
     webhookConfigured: Boolean(process.env.RESEND_WEBHOOK_SECRET?.trim()),
     dns: {
-      mxReady: mxRecords.some((r) => r.exchange.includes("forge.rmta.net")),
+      mxReady: mxHosts.some(
+        (host) => host.includes("mx.cloudflare.net") || host.includes("forge.rmta.net")
+      ),
       spfReady: flatTxt.some((t) => t.includes("v=spf1")),
       dmarcReady: flatDmarc.some((t) => t.includes("v=DMARC1")),
       dkimReady: flatDkim.some((t) => t.includes("p=")),

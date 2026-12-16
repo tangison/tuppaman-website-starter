@@ -60,15 +60,15 @@ const DNS_RECORDS = [
     id: "dns-mx",
     type: "MX",
     host: "tpm.tangison.com",
-    value: "receive.forge.rmta.net",
-    purpose: "Inbound email delivery to Resend webhook",
+    value: "route1.mx.cloudflare.net (plus route2 / route3)",
+    purpose: "Cloudflare Email Routing to thanksiigonda@gmail.com",
   },
   {
     id: "dns-spf",
     type: "TXT (SPF)",
     host: "tpm.tangison.com",
-    value: "v=spf1 include:amazonses.com include:spf.brevo.com ~all",
-    purpose: "Authorizes Resend + Brevo sending servers",
+    value: "v=spf1 include:_spf.mx.cloudflare.net include:amazonses.com include:spf.brevo.com ~all",
+    purpose: "Authorizes Cloudflare Routing, Resend, and Brevo",
   },
   {
     id: "dns-dmarc",
@@ -284,7 +284,7 @@ export function GmailSendAsSetup() {
           </div>
           <div>
             <span className="font-semibold text-[var(--ink)] block mb-1">3. Confirm Inbox Forward</span>
-            Gmail sends a confirmation link straight to {SITE_CONTACT.email}, which forwards live to your inbox via the webhook.
+            Gmail sends a confirmation link to {activeAddress}, which Cloudflare Email Routing forwards straight into thanksiigonda@gmail.com.
           </div>
         </div>
       </div>
